@@ -16,7 +16,7 @@
           "type": "text",
           "name": "t:names.text",
           "settings": {
-            "text": "<p>Fashion for the wild at heart. Build your capsule collection and adorn it with iconic pieces to create a style that’s uniquely yours. </p>",
+            "text": "<p>Personalized Hampers, Nikkah Certificates, Frames & Gift Boxes Curated with Love, Delivered Across Pakistan</p>",
             "width": "fit-content",
             "max_width": "narrow",
             "alignment": "left",
@@ -42,7 +42,7 @@
           "type": "logo",
           "name": "t:names.logo",
           "settings": {
-            "inverse": false,
+            "inverse": true,
             "font": "heading",
             "unit": "percent",
             "percent_width": 75,
@@ -117,7 +117,7 @@
               "name": "t:names.collection_title",
               "settings": {
                 "width": "fit-content",
-                "max_width": "normal",
+                "max_width": "none",
                 "alignment": "left",
                 "type_preset": "h5",
                 "font": "var(--font-body--family)",
@@ -255,7 +255,7 @@
               "settings": {
                 "label": "SHOP ALL",
                 "open_in_new_tab": false,
-                "style_class": "link",
+                "style_class": "button",
                 "width": "fit-content",
                 "custom_width": 21,
                 "width_mobile": "fit-content",
@@ -411,7 +411,7 @@
                         "show_sale_price_first": true,
                         "show_installments": false,
                         "show_tax_info": false,
-                        "type_preset": "h6",
+                        "type_preset": "",
                         "width": "100%",
                         "alignment": "left",
                         "font": "var(--font-body--family)",
@@ -461,7 +461,7 @@
       },
       "name": "Featured collection",
       "settings": {
-        "collection": "all",
+        "collection": "gifting",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 4,

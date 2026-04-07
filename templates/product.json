@@ -271,6 +271,7 @@
             "divider": {
               "type": "_divider",
               "name": "t:names.divider",
+              "disabled": true,
               "settings": {
                 "thickness": 1.5,
                 "corner_radius": "square",
@@ -283,6 +284,7 @@
             "text": {
               "type": "product-description",
               "name": "Product description",
+              "disabled": true,
               "settings": {
                 "text": "{{ closest.product.description }}",
                 "width": "100%",
@@ -305,6 +307,150 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "accordion_wjbT7A": {
+              "type": "accordion",
+              "name": "t:names.accordion",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "type_preset": "h6",
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "accordion_row_arq6YL": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "<b>PRODUCT DESCRIPTION</b>",
+                    "open_by_default": true,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_pU4aid": {
+                      "type": "text",
+                      "settings": {
+                        "text": "{{ closest.product.description }}",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_pU4aid"
+                  ]
+                },
+                "accordion_row_3Qpm6i": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "<b>SHIPPING & DELIVERY</b>",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_GmDACH": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p><strong>📍 Lahore</strong></p><ul><li>Delivery in <strong>1–2 business days</strong></li><li><strong>Same-day delivery</strong> available for select orders (contact us to confirm)</li></ul><p><strong>All Pakistan</strong></p><ul><li>Delivery in <strong>3–5 business days</strong></li><li>Shipped via trusted couriers: <strong>TCS, Leopards, Trax<br/><br/></strong><a href=\"/pages/shipping-delivery\" target=\"_blank\" title=\"Shipping & Delivery\"><strong>Learn more</strong></a></li></ul>",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_GmDACH"
+                  ]
+                },
+                "accordion_row_Cca4hH": {
+                  "type": "_accordion-row",
+                  "disabled": true,
+                  "settings": {
+                    "heading": "Manufacturing",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_BhjYWA": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Our products are manufactured both locally and globally. We carefully select our manufacturing partners to ensure our products are high quality and a fair value.</p>",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_BhjYWA"
+                  ]
+                }
+              },
+              "block_order": [
+                "accordion_row_arq6YL",
+                "accordion_row_3Qpm6i",
+                "accordion_row_Cca4hH"
+              ]
             }
           },
           "block_order": [
@@ -312,7 +458,8 @@
             "variant_picker",
             "buy_buttons",
             "divider",
-            "text"
+            "text",
+            "accordion_wjbT7A"
           ]
         }
       },
@@ -608,6 +755,7 @@
           "block_order": []
         }
       },
+      "disabled": true,
       "name": "t:names.collection_links_text",
       "settings": {
         "collection_list": [],
