@@ -571,6 +571,7 @@
         "group_hNcL6W",
         "group_fUVLNU"
       ],
+      "disabled": true,
       "name": "t:names.multicolumn",
       "settings": {
         "content_direction": "column",
