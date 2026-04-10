@@ -5,46 +5,47 @@
   {% endif %} {% endcomment %}
 
   <div class="wedding-details__grid">
-
     <div class="wedding-details__field">
-      {% comment %} <label class="wedding-details__label" for="groom-input">
-        Groom's Name
-      </label> {% endcomment %}
-      <input
-        class="wedding-details__input"
-        type="text"
-        id="groom-input"
-        name="properties[Groom's Name]"
-        placeholder="Groom's Name"
-        autocomplete="off"
-      >
-    </div>
+  {% comment %} <label class="wedding-details__label" for="groom-input">
+    Groom's Name <span style="color: red;">*</span>
+  </label> {% endcomment %}
+  <input
+    class="wedding-details__input"
+    type="text"
+    id="groom-input"
+    name="properties[Groom's Name]"
+    placeholder="Groom's Name"
+    autocomplete="off"
+    required
+  >
+</div>
 
-    <div class="wedding-details__field">
-      {% comment %} <label class="wedding-details__label" for="bride-input">
-        Bride's Name
-      </label> {% endcomment %}
-      <input
-        class="wedding-details__input"
-        type="text"
-        id="bride-input"
-        name="properties[Bride's Name]"
-        placeholder="Bride's Name"
-        autocomplete="off"
-      >
-    </div>
+<div class="wedding-details__field">
+  {% comment %} <label class="wedding-details__label" for="bride-input">
+    Bride's Name <span style="color: red;">*</span>
+  </label> {% endcomment %}
+  <input
+    class="wedding-details__input"
+    type="text"
+    id="bride-input"
+    name="properties[Bride's Name]"
+    placeholder="Bride's Name"
+    autocomplete="off"
+    required
+  >
+</div>
 
-    <div class="wedding-details__field">
-      {% comment %} <label class="wedding-details__label" for="date-input">
-        Event Date
-      </label> {% endcomment %}
-      <input
-        class="wedding-details__input"
-        type="date"
-        id="date-input"
-        name="properties[Event Date]"
-      >
-    </div>
-
+<div class="wedding-details__field">
+  {% comment %} <label class="wedding-details__label" for="date-input">
+    Event Date <span style="color: red;">*</span>
+  </label> {% endcomment %}
+  <input
+    class="wedding-details__input"
+    type="date"
+    id="date-input"
+    name="properties[Event Date]"
+    required
+  >
+</div>
   </div>
 </div>
