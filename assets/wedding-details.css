@@ -1,0 +1,62 @@
+.wedding-details {
+  margin: 24px 0;
+}
+
+.wedding-details__heading {
+  margin-bottom: 16px;
+  font-size: var(--font-h3--size);
+  font-family: var(--font-h3--family);
+  color: var(--color-foreground);
+}
+
+.wedding-details__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media screen and (min-width: 750px) {
+  .wedding-details__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+.wedding-details__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wedding-details__label {
+  font-size: var(--font-paragraph--size);
+  font-family: var(--font-paragraph--family);
+  color: var(--color-foreground);
+}
+
+.wedding-details__input {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--color-input-background);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--style-border-radius-inputs);
+  color: var(--color-input-text);
+  font-size: var(--font-paragraph--size);
+  font-family: var(--font-paragraph--family);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.wedding-details__input:hover {
+  background-color: var(--color-input-hover-background);
+}
+
+.wedding-details__input:focus {
+  outline: none;
+  box-shadow: var(--input-box-shadow-focus);
+  background-color: var(--color-input-hover-background);
+}
+
+.wedding-details__input::placeholder {
+  opacity: 0.5;
+}

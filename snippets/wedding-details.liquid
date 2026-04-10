@@ -1,0 +1,50 @@
+<div class="wedding-details">
+
+  {% if show_heading %}
+    <h3 class="wedding-details__heading">Wedding Details</h3>
+  {% endif %}
+
+  <div class="wedding-details__grid">
+
+    <div class="wedding-details__field">
+      <label class="wedding-details__label" for="groom-input">
+        Groom's Name
+      </label>
+      <input
+        class="wedding-details__input"
+        type="text"
+        id="groom-input"
+        name="properties[Groom's Name]"
+        placeholder="Enter groom's full name"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="wedding-details__field">
+      <label class="wedding-details__label" for="bride-input">
+        Bride's Name
+      </label>
+      <input
+        class="wedding-details__input"
+        type="text"
+        id="bride-input"
+        name="properties[Bride's Name]"
+        placeholder="Enter bride's full name"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="wedding-details__field">
+      <label class="wedding-details__label" for="date-input">
+        Event Date
+      </label>
+      <input
+        class="wedding-details__input"
+        type="date"
+        id="date-input"
+        name="properties[Event Date]"
+      >
+    </div>
+
+  </div>
+</div>
