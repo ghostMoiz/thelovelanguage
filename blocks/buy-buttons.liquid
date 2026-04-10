@@ -56,8 +56,10 @@
         ref="liveRegion"
       ></div>
       {%- form 'product', product, id: product_form_id, data-type: 'add-to-cart-form' -%}
-        {{ 'wedding-details.css' | asset_url | stylesheet_tag }}
-        {% render 'wedding-details', show_heading: true %}
+  {% if request.page_type == 'product' and template.suffix == 'nikkah-certificate' %}
+    {{ 'wedding-details.css' | asset_url | stylesheet_tag }}
+    {% render 'wedding-details', show_heading: true %}
+  {% endif %}
         <input
           type="hidden"
           name="id"

@@ -1,5 +1,6 @@
 .wedding-details {
-  margin: 24px 0;
+  /* margin: 24px 0; */
+  margin-bottom: 24px;
 }
 
 .wedding-details__heading {
@@ -27,6 +28,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  border: 1px solid black;
 }
 
 .wedding-details__label {
