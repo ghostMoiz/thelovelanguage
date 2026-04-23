@@ -1,51 +1,44 @@
 <div class="wedding-details">
-
-  {% comment %} {% if show_heading %}
-    <h3 class="wedding-details__heading">Wedding Details</h3>
-  {% endif %} {% endcomment %}
-
   <div class="wedding-details__grid">
+
     <div class="wedding-details__field">
-  {% comment %} <label class="wedding-details__label" for="groom-input">
-    Groom's Name <span style="color: red;">*</span>
-  </label> {% endcomment %}
-  <input
-    class="wedding-details__input"
-    type="text"
-    id="groom-input"
-    name="properties[Groom's Name]"
-    placeholder="Groom's Name"
-    autocomplete="off"
-    required
-  >
-</div>
+      <input
+        class="wedding-details__input"
+        type="text"
+        id="groom-input"
+        name="properties[Groom's Name]"
+        placeholder="Groom's Name"
+        autocomplete="off"
+        required
+      >
+    </div>
 
-<div class="wedding-details__field">
-  {% comment %} <label class="wedding-details__label" for="bride-input">
-    Bride's Name <span style="color: red;">*</span>
-  </label> {% endcomment %}
-  <input
-    class="wedding-details__input"
-    type="text"
-    id="bride-input"
-    name="properties[Bride's Name]"
-    placeholder="Bride's Name"
-    autocomplete="off"
-    required
-  >
-</div>
+    <div class="wedding-details__field">
+      <input
+        class="wedding-details__input"
+        type="text"
+        id="bride-input"
+        name="properties[Bride's Name]"
+        placeholder="Bride's Name"
+        autocomplete="off"
+        required
+      >
+    </div>
 
-<div class="wedding-details__field">
-  {% comment %} <label class="wedding-details__label" for="date-input">
-    Event Date <span style="color: red;">*</span>
-  </label> {% endcomment %}
+   <div class="wedding-details__field wedding-details__field--date">
+  <label class="wedding-details__date-label" for="date-input" id="date-label">
+    dd/mm/yyyy
+  </label>
   <input
     class="wedding-details__input"
     type="date"
     id="date-input"
     name="properties[Event Date]"
     required
+    onchange="document.getElementById('date-label').style.display = 'none';"
+    onclick="this.showPicker()"
   >
 </div>
+
   </div>
 </div>

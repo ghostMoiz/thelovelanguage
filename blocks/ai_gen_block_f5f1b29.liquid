@@ -1,0 +1,1102 @@
+{% doc %}
+  @prompt
+    Build a custom Shopify section called "Instagram Stories & Reels" that displays short-form video content in a horizontal scrollable row of circular/story-style thumbnails, similar to Instagram's Stories UI.
+    Layout & Design:
+    
+    Display videos as circular or rounded thumbnail previews in a horizontally scrollable row near the top of the homepage
+    Each thumbnail should show a cover image or auto-preview of the video
+    Clicking a thumbnail opens a full-screen story/reel viewer with tap-to-advance and swipe gestures (mobile-first)
+    Add a pulsing ring or gradient border around thumbnails (like Instagram's unviewed story indicator)
+    Show a label (e.g. product name or story title) below each thumbnail
+    
+    Video Upload:
+    
+    Allow the merchant to upload MP4 video files directly via the Shopify Theme Customizer (or link to a hosted video URL)
+    Support both vertical 9:16 (Reels) and square formats
+    Option to set a custom thumbnail/cover image per video
+    
+    Product Tagging & Shopping:
+    
+    In the Theme Customizer, allow the merchant to tag 1 or more products to each reel/story
+    While the video plays, show a "Shop Now" button or floating product card at the bottom of the viewer
+    The product card should display: product image, name, price, and an "Add to Cart" button
+    Tapping the product card should open a quick-buy drawer or redirect to the product page
+    Support tagging multiple products per video, shown as a swipeable row of product cards
+    
+    Technical Requirements:
+    
+    Built as a Shopify JSON section compatible with Online Store 2.0 themes (Dawn, etc.)
+    Use schema blocks so each story/reel is an individually configurable block in the customizer
+    Each block should have fields for: video file or URL, cover image, story title, and linked products (product picker)
+    Lazy-load videos for performance; autoplay muted when opened
+    Fully responsive — prioritize mobile experience
+    No third-party app dependencies; pure Liquid, CSS, and vanilla JavaScript only
+    
+    Optional Enhancements:
+    
+    Auto-advance to next story after video ends
+    "Seen" state — dim thumbnails the user has already viewed (use localStorage)
+    Progress bar at the top of the viewer (like Instagram Stories)
+    Analytics: track which stories/reels were viewed (Shopify pixel or custom event)
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-stories-section-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+  }
+
+  .ai-stories-container-{{ ai_gen_id }} {
+    display: flex;
+    gap: {{ block.settings.thumbnail_spacing }}px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 20px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .ai-stories-container-{{ ai_gen_id }}::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ai-story-item-{{ ai_gen_id }} {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .ai-story-item-{{ ai_gen_id }}:hover {
+    transform: scale(1.05);
+  }
+
+  .ai-story-thumbnail-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: {{ block.settings.thumbnail_size }}px;
+    height: {{ block.settings.thumbnail_size }}px;
+    border-radius: 50%;
+    padding: 3px;
+    background: {{ block.settings.ring_color_1 }};
+    {% if block.settings.gradient_ring %}
+      background: linear-gradient(45deg, {{ block.settings.ring_color_1 }}, {{ block.settings.ring_color_2 }}, {{ block.settings.ring_color_3 }});
+    {% endif %}
+  }
+
+  .ai-story-thumbnail-wrapper-{{ ai_gen_id }}.viewed {
+    background: {{ block.settings.viewed_ring_color }};
+    opacity: 0.6;
+  }
+
+  {% if block.settings.pulsing_ring %}
+    @keyframes ai-pulse-{{ ai_gen_id }} {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+      }
+    }
+
+    .ai-story-thumbnail-wrapper-{{ ai_gen_id }}:not(.viewed) {
+      animation: ai-pulse-{{ ai_gen_id }} 2s ease-in-out infinite;
+    }
+  {% endif %}
+
+  .ai-story-thumbnail-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid {{ block.settings.thumbnail_border_color }};
+  }
+
+  .ai-story-label-{{ ai_gen_id }} {
+    font-size: {{ block.settings.label_font_size }}px;
+    color: {{ block.settings.label_color }};
+    text-align: center;
+    max-width: {{ block.settings.thumbnail_size }}px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ai-story-viewer-{{ ai_gen_id }} {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: {{ block.settings.viewer_background }};
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-story-viewer-{{ ai_gen_id }}.active {
+    display: flex;
+  }
+
+  .ai-story-progress-container-{{ ai_gen_id }} {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    gap: 4px;
+    z-index: 10001;
+  }
+
+  .ai-story-progress-bar-{{ ai_gen_id }} {
+    flex: 1;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .ai-story-progress-fill-{{ ai_gen_id }} {
+    height: 100%;
+    background: {{ block.settings.progress_bar_color }};
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  .ai-story-progress-fill-{{ ai_gen_id }}.complete {
+    width: 100%;
+  }
+
+  .ai-story-content-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-story-video-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: {{ block.settings.viewer_border_radius }}px;
+  }
+
+  .ai-story-close-{{ ai_gen_id }} {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-story-nav-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-story-nav-prev-{{ ai_gen_id }} {
+    left: 20px;
+  }
+
+  .ai-story-nav-next-{{ ai_gen_id }} {
+    right: 20px;
+  }
+
+  .ai-story-products-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    z-index: 10001;
+    scrollbar-width: none;
+  }
+
+  .ai-story-products-{{ ai_gen_id }}::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ai-story-product-card-{{ ai_gen_id }} {
+    flex-shrink: 0;
+    background: {{ block.settings.product_card_background }};
+    border-radius: {{ block.settings.product_card_radius }}px;
+    padding: 12px;
+    min-width: 280px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .ai-story-product-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-2px);
+  }
+
+  .ai-story-product-image-{{ ai_gen_id }} {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .ai-story-product-info-{{ ai_gen_id }} {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ai-story-product-title-{{ ai_gen_id }} {
+    font-size: 14px;
+    font-weight: 600;
+    color: {{ block.settings.product_card_text_color }};
+    margin: 0 0 4px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ai-story-product-price-{{ ai_gen_id }} {
+    font-size: 14px;
+    color: {{ block.settings.product_card_text_color }};
+    margin: 0 0 8px 0;
+  }
+
+  .ai-story-product-button-{{ ai_gen_id }} {
+    background: {{ block.settings.product_button_background }};
+    color: {{ block.settings.product_button_text }};
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ai-story-product-button-{{ ai_gen_id }}:hover {
+    background: {{ block.settings.product_button_hover_background }};
+  }
+
+  .ai-story-tap-zones-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: 10000;
+  }
+
+  .ai-story-tap-left-{{ ai_gen_id }},
+  .ai-story-tap-right-{{ ai_gen_id }} {
+    flex: 1;
+    cursor: pointer;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-story-content-{{ ai_gen_id }} {
+      max-width: 100%;
+      max-height: 100vh;
+    }
+
+    .ai-story-video-{{ ai_gen_id }} {
+      border-radius: 0;
+    }
+
+    .ai-story-nav-{{ ai_gen_id }} {
+      display: none;
+    }
+
+    .ai-story-product-card-{{ ai_gen_id }} {
+      min-width: 240px;
+    }
+  }
+{% endstyle %}
+
+<instagram-stories-{{ ai_gen_id }} class="ai-stories-section-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-stories-container-{{ ai_gen_id }}">
+    {% assign story_data = block.settings.story_1_title | append: '|' | append: block.settings.story_2_title | append: '|' | append: block.settings.story_3_title %}
+    
+    {% for i in (1..5) %}
+      {% assign title_key = 'story_' | append: i | append: '_title' %}
+      {% assign cover_key = 'story_' | append: i | append: '_cover' %}
+      {% assign video_key = 'story_' | append: i | append: '_video_url' %}
+      
+      {% assign story_title = block.settings[title_key] %}
+      {% assign cover_image = block.settings[cover_key] %}
+      {% assign video_url = block.settings[video_key] %}
+      
+      {% if story_title != blank or cover_image != blank or video_url != blank %}
+        <div 
+          class="ai-story-item-{{ ai_gen_id }}" 
+          data-story-index="{{ forloop.index0 }}"
+          data-story-id="story-{{ i }}"
+        >
+          <div class="ai-story-thumbnail-wrapper-{{ ai_gen_id }}">
+            {% if cover_image %}
+              <img 
+                src="{{ cover_image | image_url: width: 200 }}" 
+                alt="{{ story_title | escape }}"
+                class="ai-story-thumbnail-{{ ai_gen_id }}"
+                loading="lazy"
+              >
+            {% else %}
+              <div class="ai-story-thumbnail-{{ ai_gen_id }}" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+            {% endif %}
+          </div>
+          {% if story_title != blank %}
+            <div class="ai-story-label-{{ ai_gen_id }}">{{ story_title }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="ai-story-viewer-{{ ai_gen_id }}">
+    <div class="ai-story-progress-container-{{ ai_gen_id }}"></div>
+    
+    <button class="ai-story-close-{{ ai_gen_id }}" aria-label="Close">×</button>
+    
+    <button class="ai-story-nav-{{ ai_gen_id }} ai-story-nav-prev-{{ ai_gen_id }}" aria-label="Previous">‹</button>
+    <button class="ai-story-nav-{{ ai_gen_id }} ai-story-nav-next-{{ ai_gen_id }}" aria-label="Next">›</button>
+
+    <div class="ai-story-content-{{ ai_gen_id }}">
+      <video 
+        class="ai-story-video-{{ ai_gen_id }}" 
+        playsinline 
+        muted
+      ></video>
+      
+      <div class="ai-story-tap-zones-{{ ai_gen_id }}">
+        <div class="ai-story-tap-left-{{ ai_gen_id }}"></div>
+        <div class="ai-story-tap-right-{{ ai_gen_id }}"></div>
+      </div>
+    </div>
+
+    <div class="ai-story-products-{{ ai_gen_id }}"></div>
+  </div>
+</instagram-stories-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class InstagramStories{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.stories = [];
+        this.currentIndex = 0;
+        this.progressInterval = null;
+        this.videoDuration = 0;
+        this.startX = 0;
+        this.endX = 0;
+      }
+
+      connectedCallback() {
+        this.initStories();
+        this.setupEventListeners();
+        this.loadViewedStories();
+      }
+
+      initStories() {
+        const settings = {
+          story_1_title: {{ block.settings.story_1_title | json }},
+          story_1_video_url: {{ block.settings.story_1_video_url | json }},
+          story_1_product_1: {{ block.settings.story_1_product_1 | json }},
+          story_1_product_2: {{ block.settings.story_1_product_2 | json }},
+          story_1_product_3: {{ block.settings.story_1_product_3 | json }},
+          story_2_title: {{ block.settings.story_2_title | json }},
+          story_2_video_url: {{ block.settings.story_2_video_url | json }},
+          story_2_product_1: {{ block.settings.story_2_product_1 | json }},
+          story_2_product_2: {{ block.settings.story_2_product_2 | json }},
+          story_2_product_3: {{ block.settings.story_2_product_3 | json }},
+          story_3_title: {{ block.settings.story_3_title | json }},
+          story_3_video_url: {{ block.settings.story_3_video_url | json }},
+          story_3_product_1: {{ block.settings.story_3_product_1 | json }},
+          story_3_product_2: {{ block.settings.story_3_product_2 | json }},
+          story_3_product_3: {{ block.settings.story_3_product_3 | json }},
+          story_4_title: {{ block.settings.story_4_title | json }},
+          story_4_video_url: {{ block.settings.story_4_video_url | json }},
+          story_4_product_1: {{ block.settings.story_4_product_1 | json }},
+          story_4_product_2: {{ block.settings.story_4_product_2 | json }},
+          story_4_product_3: {{ block.settings.story_4_product_3 | json }},
+          story_5_title: {{ block.settings.story_5_title | json }},
+          story_5_video_url: {{ block.settings.story_5_video_url | json }},
+          story_5_product_1: {{ block.settings.story_5_product_1 | json }},
+          story_5_product_2: {{ block.settings.story_5_product_2 | json }},
+          story_5_product_3: {{ block.settings.story_5_product_3 | json }}
+        };
+
+        for (let i = 1; i <= 5; i++) {
+          const title = settings[`story_${i}_title`];
+          const videoUrl = settings[`story_${i}_video_url`];
+          const product1 = settings[`story_${i}_product_1`];
+          const product2 = settings[`story_${i}_product_2`];
+          const product3 = settings[`story_${i}_product_3`];
+
+          if (title || videoUrl) {
+            this.stories.push({
+              id: `story-${i}`,
+              title: title,
+              videoUrl: videoUrl,
+              products: [product1, product2, product3].filter(p => p && p.id)
+            });
+          }
+        }
+      }
+
+      setupEventListeners() {
+        const thumbnails = this.querySelectorAll('.ai-story-item-{{ ai_gen_id }}');
+        thumbnails.forEach(thumb => {
+          thumb.addEventListener('click', () => {
+            const index = parseInt(thumb.dataset.storyIndex);
+            this.openStory(index);
+          });
+        });
+
+        const closeBtn = this.querySelector('.ai-story-close-{{ ai_gen_id }}');
+        closeBtn.addEventListener('click', () => this.closeViewer());
+
+        const prevBtn = this.querySelector('.ai-story-nav-prev-{{ ai_gen_id }}');
+        prevBtn.addEventListener('click', () => this.previousStory());
+
+        const nextBtn = this.querySelector('.ai-story-nav-next-{{ ai_gen_id }}');
+        nextBtn.addEventListener('click', () => this.nextStory());
+
+        const tapLeft = this.querySelector('.ai-story-tap-left-{{ ai_gen_id }}');
+        tapLeft.addEventListener('click', () => this.previousStory());
+
+        const tapRight = this.querySelector('.ai-story-tap-right-{{ ai_gen_id }}');
+        tapRight.addEventListener('click', () => this.nextStory());
+
+        const viewer = this.querySelector('.ai-story-viewer-{{ ai_gen_id }}');
+        viewer.addEventListener('touchstart', (e) => {
+          this.startX = e.touches[0].clientX;
+        });
+
+        viewer.addEventListener('touchend', (e) => {
+          this.endX = e.changedTouches[0].clientX;
+          this.handleSwipe();
+        });
+
+        const video = this.querySelector('.ai-story-video-{{ ai_gen_id }}');
+        video.addEventListener('loadedmetadata', () => {
+          this.videoDuration = video.duration * 1000;
+        });
+
+        video.addEventListener('ended', () => {
+          {% if block.settings.auto_advance %}
+            this.nextStory();
+          {% else %}
+            this.pauseProgress();
+          {% endif %}
+        });
+
+        document.addEventListener('keydown', (e) => {
+          const viewer = this.querySelector('.ai-story-viewer-{{ ai_gen_id }}');
+          if (!viewer.classList.contains('active')) return;
+
+          if (e.key === 'Escape') this.closeViewer();
+          if (e.key === 'ArrowLeft') this.previousStory();
+          if (e.key === 'ArrowRight') this.nextStory();
+        });
+      }
+
+      handleSwipe() {
+        const diff = this.startX - this.endX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) {
+            this.nextStory();
+          } else {
+            this.previousStory();
+          }
+        }
+      }
+
+      openStory(index) {
+        this.currentIndex = index;
+        const viewer = this.querySelector('.ai-story-viewer-{{ ai_gen_id }}');
+        viewer.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        this.loadStory();
+      }
+
+      closeViewer() {
+        const viewer = this.querySelector('.ai-story-viewer-{{ ai_gen_id }}');
+        viewer.classList.remove('active');
+        document.body.style.overflow = '';
+        this.stopVideo();
+        this.clearProgress();
+      }
+
+      loadStory() {
+        const story = this.stories[this.currentIndex];
+        if (!story) return;
+
+        const video = this.querySelector('.ai-story-video-{{ ai_gen_id }}');
+        
+        if (story.videoUrl) {
+          video.src = story.videoUrl;
+          video.load();
+          video.play().catch(e => console.log('Video play failed:', e));
+        }
+
+        this.renderProducts(story.products);
+        this.updateProgressBars();
+        this.startProgress();
+        this.markAsViewed(story.id);
+      }
+
+      renderProducts(products) {
+        const container = this.querySelector('.ai-story-products-{{ ai_gen_id }}');
+        container.innerHTML = '';
+
+        if (!products || products.length === 0) return;
+
+        products.forEach(product => {
+          const card = document.createElement('div');
+          card.className = 'ai-story-product-card-{{ ai_gen_id }}';
+          
+          const imageUrl = product.featured_image ? product.featured_image : '';
+          const price = product.price ? this.formatMoney(product.price) : '';
+          
+          card.innerHTML = `
+            ${imageUrl ? `<img src="${imageUrl}" alt="${this.escapeHtml(product.title)}" class="ai-story-product-image-{{ ai_gen_id }}">` : ''}
+            <div class="ai-story-product-info-{{ ai_gen_id }}">
+              <h3 class="ai-story-product-title-{{ ai_gen_id }}">${this.escapeHtml(product.title)}</h3>
+              <div class="ai-story-product-price-{{ ai_gen_id }}">${price}</div>
+              <button class="ai-story-product-button-{{ ai_gen_id }}">{{ block.settings.shop_button_text }}</button>
+            </div>
+          `;
+
+          card.addEventListener('click', () => {
+            window.location.href = product.url;
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      updateProgressBars() {
+        const container = this.querySelector('.ai-story-progress-container-{{ ai_gen_id }}');
+        container.innerHTML = '';
+
+        this.stories.forEach((story, index) => {
+          const bar = document.createElement('div');
+          bar.className = 'ai-story-progress-bar-{{ ai_gen_id }}';
+          
+          const fill = document.createElement('div');
+          fill.className = 'ai-story-progress-fill-{{ ai_gen_id }}';
+          
+          if (index < this.currentIndex) {
+            fill.classList.add('complete');
+          }
+          
+          bar.appendChild(fill);
+          container.appendChild(bar);
+        });
+      }
+
+      startProgress() {
+        this.clearProgress();
+        const fills = this.querySelectorAll('.ai-story-progress-fill-{{ ai_gen_id }}');
+        const currentFill = fills[this.currentIndex];
+        
+        if (!currentFill) return;
+
+        const duration = this.videoDuration || {{ block.settings.default_duration | times: 1000 }};
+        const startTime = Date.now();
+
+        this.progressInterval = setInterval(() => {
+          const elapsed = Date.now() - startTime;
+          const progress = Math.min((elapsed / duration) * 100, 100);
+          currentFill.style.width = progress + '%';
+
+          if (progress >= 100) {
+            this.clearProgress();
+            {% if block.settings.auto_advance %}
+              this.nextStory();
+            {% endif %}
+          }
+        }, 50);
+      }
+
+      pauseProgress() {
+        this.clearProgress();
+      }
+
+      clearProgress() {
+        if (this.progressInterval) {
+          clearInterval(this.progressInterval);
+          this.progressInterval = null;
+        }
+      }
+
+      nextStory() {
+        if (this.currentIndex < this.stories.length - 1) {
+          this.currentIndex++;
+          this.loadStory();
+        } else {
+          this.closeViewer();
+        }
+      }
+
+      previousStory() {
+        if (this.currentIndex > 0) {
+          this.currentIndex--;
+          this.loadStory();
+        }
+      }
+
+      stopVideo() {
+        const video = this.querySelector('.ai-story-video-{{ ai_gen_id }}');
+        video.pause();
+        video.currentTime = 0;
+      }
+
+      markAsViewed(storyId) {
+        const viewed = this.getViewedStories();
+        if (!viewed.includes(storyId)) {
+          viewed.push(storyId);
+          localStorage.setItem('ai-stories-viewed-{{ ai_gen_id }}', JSON.stringify(viewed));
+        }
+
+        const thumbnail = this.querySelector(`[data-story-id="${storyId}"] .ai-story-thumbnail-wrapper-{{ ai_gen_id }}`);
+        if (thumbnail) {
+          thumbnail.classList.add('viewed');
+        }
+      }
+
+      getViewedStories() {
+        try {
+          const stored = localStorage.getItem('ai-stories-viewed-{{ ai_gen_id }}');
+          return stored ? JSON.parse(stored) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      loadViewedStories() {
+        const viewed = this.getViewedStories();
+        viewed.forEach(storyId => {
+          const thumbnail = this.querySelector(`[data-story-id="${storyId}"] .ai-story-thumbnail-wrapper-{{ ai_gen_id }}`);
+          if (thumbnail) {
+            thumbnail.classList.add('viewed');
+          }
+        });
+      }
+
+      formatMoney(cents) {
+        return 'PKR ' + (cents / 100).toFixed(2);
+      }
+
+      escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+    }
+
+    customElements.define('instagram-stories-{{ ai_gen_id }}', InstagramStories{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Instagram stories & reels",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Thumbnail style"
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_size",
+      "label": "Size",
+      "min": 60,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_spacing",
+      "label": "Spacing",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "thumbnail_border_color",
+      "label": "Border",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "gradient_ring",
+      "label": "Use gradient ring",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "ring_color_1",
+      "label": "Ring color 1",
+      "default": "#f09433"
+    },
+    {
+      "type": "color",
+      "id": "ring_color_2",
+      "label": "Ring color 2",
+      "default": "#e6683c"
+    },
+    {
+      "type": "color",
+      "id": "ring_color_3",
+      "label": "Ring color 3",
+      "default": "#dc2743"
+    },
+    {
+      "type": "color",
+      "id": "viewed_ring_color",
+      "label": "Viewed ring",
+      "default": "#cccccc"
+    },
+    {
+      "type": "checkbox",
+      "id": "pulsing_ring",
+      "label": "Pulsing ring animation",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Label style"
+    },
+    {
+      "type": "range",
+      "id": "label_font_size",
+      "label": "Font size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Viewer style"
+    },
+    {
+      "type": "color",
+      "id": "viewer_background",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "viewer_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "progress_bar_color",
+      "label": "Progress bar",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Product cards"
+    },
+    {
+      "type": "text",
+      "id": "shop_button_text",
+      "label": "Button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "color",
+      "id": "product_card_background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "product_card_text_color",
+      "label": "Text",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "product_card_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "product_button_background",
+      "label": "Button background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "product_button_text",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "product_button_hover_background",
+      "label": "Button hover",
+      "default": "#333333"
+    },
+    {
+      "type": "header",
+      "content": "Playback"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_advance",
+      "label": "Auto-advance to next story",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "default_duration",
+      "label": "Default duration",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Story 1"
+    },
+    {
+      "type": "text",
+      "id": "story_1_title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_1_cover",
+      "label": "Cover image"
+    },
+    {
+      "type": "url",
+      "id": "story_1_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "product",
+      "id": "story_1_product_1",
+      "label": "Product 1"
+    },
+    {
+      "type": "product",
+      "id": "story_1_product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "product",
+      "id": "story_1_product_3",
+      "label": "Product 3"
+    },
+    {
+      "type": "header",
+      "content": "Story 2"
+    },
+    {
+      "type": "text",
+      "id": "story_2_title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_2_cover",
+      "label": "Cover image"
+    },
+    {
+      "type": "url",
+      "id": "story_2_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "product",
+      "id": "story_2_product_1",
+      "label": "Product 1"
+    },
+    {
+      "type": "product",
+      "id": "story_2_product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "product",
+      "id": "story_2_product_3",
+      "label": "Product 3"
+    },
+    {
+      "type": "header",
+      "content": "Story 3"
+    },
+    {
+      "type": "text",
+      "id": "story_3_title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_3_cover",
+      "label": "Cover image"
+    },
+    {
+      "type": "url",
+      "id": "story_3_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "product",
+      "id": "story_3_product_1",
+      "label": "Product 1"
+    },
+    {
+      "type": "product",
+      "id": "story_3_product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "product",
+      "id": "story_3_product_3",
+      "label": "Product 3"
+    },
+    {
+      "type": "header",
+      "content": "Story 4"
+    },
+    {
+      "type": "text",
+      "id": "story_4_title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_4_cover",
+      "label": "Cover image"
+    },
+    {
+      "type": "url",
+      "id": "story_4_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "product",
+      "id": "story_4_product_1",
+      "label": "Product 1"
+    },
+    {
+      "type": "product",
+      "id": "story_4_product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "product",
+      "id": "story_4_product_3",
+      "label": "Product 3"
+    },
+    {
+      "type": "header",
+      "content": "Story 5"
+    },
+    {
+      "type": "text",
+      "id": "story_5_title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_5_cover",
+      "label": "Cover image"
+    },
+    {
+      "type": "url",
+      "id": "story_5_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "product",
+      "id": "story_5_product_1",
+      "label": "Product 1"
+    },
+    {
+      "type": "product",
+      "id": "story_5_product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "product",
+      "id": "story_5_product_3",
+      "label": "Product 3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instagram stories & reels"
+    }
+  ]
+}
+{% endschema %}

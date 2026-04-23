@@ -31,7 +31,7 @@
             "media_fit": "cover",
             "media_radius": 0,
             "extend_media": true,
-            "zoom": false,
+            "zoom": true,
             "video_loop": true,
             "hide_variants": false,
             "padding-block-start": 0,
@@ -116,7 +116,7 @@
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
-                    "type_preset": "h3",
+                    "type_preset": "h2",
                     "font": "var(--font-body--family)",
                     "font_size": "1rem",
                     "line_height": "normal",
@@ -180,7 +180,7 @@
                         "show_sale_price_first": true,
                         "show_installments": true,
                         "show_tax_info": true,
-                        "type_preset": "paragraph",
+                        "type_preset": "h4",
                         "width": "100%",
                         "alignment": "left",
                         "font": "var(--font-body--family)",
@@ -330,7 +330,7 @@
                 "accordion_row_arq6YL": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "<b>PRODUCT DESCRIPTION</b>",
+                    "heading": "PRODUCT DESCRIPTION",
                     "open_by_default": true,
                     "icon": "none",
                     "width": 20
@@ -451,6 +451,14 @@
                 "accordion_row_3Qpm6i",
                 "accordion_row_Cca4hH"
               ]
+            },
+            "custom_liquid_CRqVLd": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "{% assign in_gifting = false %}\n{% for collection in product.collections %}\n  {% if collection.handle == 'gifting' %}\n    {% assign in_gifting = true %}\n  {% endif %}\n{% endfor %}\n\n{% if in_gifting %}\n\n  <div class=\"gift-box-section\" style=\"margin: 0px 0; padding: 16px 20px; border: 1px solid #e8e8e8; border-radius: 10px; display: flex; align-items: flex-start; gap: 14px; background: #fff8f6;\">\n    \n    <div style=\"font-size: 28px; flex-shrink: 0;\">🎁</div>\n    \n    <div>\n      <p style=\"margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #222;\">Want to customize gift box?</p>\n      <p style=\"margin: 0 0 12px; font-size: 13px; color: #666; line-height: 1.5;\">\n        Contact us to personalize your gift box with a custom message, wrapping, or special packaging.\n      </p>\n\n      {% assign whatsapp_message = \"Hi! I'd like to customize the gift box : \" | append: product.title | append: \".\" | url_encode %}\n\n      <a href=\"https://wa.me/923394089006?text={{ whatsapp_message }}\" \n         target=\"_blank\"\n         style=\"display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #25D366; color: #fff; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none;\">Chat on WhatsApp &nbsp;+92 339 408 9006\n      </a>\n    </div>\n\n  </div>\n\n{% endif %}"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -459,7 +467,8 @@
             "buy_buttons",
             "divider",
             "text",
-            "accordion_wjbT7A"
+            "accordion_wjbT7A",
+            "custom_liquid_CRqVLd"
           ]
         }
       },
@@ -467,11 +476,11 @@
         ".product-media-container--image {/* background-color: #e3e2de; */}"
       ],
       "settings": {
-        "content_width": "content-center-aligned",
-        "desktop_media_position": "left",
+        "content_width": "content-full-width",
+        "desktop_media_position": "right",
         "equal_columns": true,
         "limit_details_width": true,
-        "gap": 48,
+        "gap": 0,
         "enable_sticky_add_to_cart": true,
         "color_scheme": "scheme-1",
         "padding-block-start": 0,

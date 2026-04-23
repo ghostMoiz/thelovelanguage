@@ -19,7 +19,7 @@
             "text": "<h1>{{ closest.page.title }}</h1>",
             "width": "100%",
             "max_width": "normal",
-            "alignment": "left",
+            "alignment": "center",
             "type_preset": "h2",
             "font": "var(--font-primary--family)",
             "font_size": "",
@@ -604,6 +604,72 @@
     "form": {
       "type": "section",
       "blocks": {
+        "ai_gen_block_3add774_XHddVY": {
+          "type": "ai_gen_block_3add774",
+          "settings": {
+            "desktop_columns": 3,
+            "phone_heading": "Phone",
+            "phone_text": "+92 300 1234567",
+            "phone_link": "tel:+923394089006",
+            "whatsapp_heading": "WhatsApp",
+            "whatsapp_text": "+92 300 1234567",
+            "whatsapp_link": "https://wa.me/923394089006",
+            "email_heading": "Email",
+            "email_text": "thelovelanguage.pk@gmaill.com",
+            "email_link": "mailto:thelovelanguage.pk@gmail.com",
+            "address_heading": "Address",
+            "address_text": "M Block, Wapda Town,<br> Phase 2, Lahore",
+            "pickup_heading": "PICK UP @",
+            "pickup_text": "M Block, Wapda Town,<br> Phase 2, Lahore",
+            "pickup_maps_link": "https://maps.app.goo.gl/4sSLWD9S6YpgkZHd9",
+            "card_background": "#ffffff",
+            "card_border_color": "#e6e6e6",
+            "card_border_width": 1,
+            "card_border_radius": 0,
+            "card_shadow_horizontal": 0,
+            "card_shadow_vertical": 2,
+            "card_shadow_blur": 8,
+            "card_shadow_color": "#00000015",
+            "icon_size": 48,
+            "icon_color": "#cbbba1",
+            "heading_size": 18,
+            "heading_color": "#000000",
+            "text_size": 14,
+            "text_color": "#000000",
+            "link_hover_color": "#c15045",
+            "button_background": "#000000",
+            "button_hover_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_border_radius": 4
+          },
+          "blocks": {}
+        },
+        "text_q88QF8": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h2>SUBMIT QUERY</h2>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 30,
+            "padding-block-end": 30,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
         "contact_form_UwiCkQ": {
           "type": "contact-form",
           "settings": {
@@ -637,6 +703,8 @@
         }
       },
       "block_order": [
+        "ai_gen_block_3add774_XHddVY",
+        "text_q88QF8",
         "contact_form_UwiCkQ"
       ],
       "name": "t:names.contact_form",

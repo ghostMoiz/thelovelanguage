@@ -1,0 +1,580 @@
+{% doc %}
+  @prompt
+    Create a Shopify Liquid section for a Contact Page that displays five specific blocks: Phone, WhatsApp, Email, Address, and Pickup Location.
+    
+    Requirements:
+    
+    Layout: Use a responsive grid (1 column on mobile, 3-4 columns on desktop).
+    
+    Content: Each block should include an icon (using Lucide or Phosphor icons), a heading, and a clickable text link (e.g., tel:, mailto:, and a wa.me link for WhatsApp).
+    
+    Styling: Add a card-style design with a light border or subtle shadow. Ensure the 'Pickup Location' block has a 'View on Maps' button.
+    
+    Settings: Include a Schema that allows me to edit the text and links for each of these five items within the Theme Customizer.", icons should be replacebale, there should be option  to insert whatsapp link and phone link instead of plain text
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-contact-info-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    padding: 40px 20px;
+  }
+
+  .ai-contact-info-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  @media screen and (min-width: 750px) {
+    .ai-contact-info-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.desktop_columns }}, 1fr);
+    }
+  }
+
+  .ai-contact-card-{{ ai_gen_id }} {
+    background-color: {{ block.settings.card_background }};
+    border: {{ block.settings.card_border_width }}px solid {{ block.settings.card_border_color }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: {{ block.settings.card_shadow_horizontal }}px {{ block.settings.card_shadow_vertical }}px {{ block.settings.card_shadow_blur }}px {{ block.settings.card_shadow_color }};
+  }
+
+  .ai-contact-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-4px);
+    box-shadow: {{ block.settings.card_shadow_horizontal }}px {{ block.settings.card_shadow_vertical | plus: 4 }}px {{ block.settings.card_shadow_blur | plus: 8 }}px {{ block.settings.card_shadow_color }};
+  }
+
+  .ai-contact-icon-{{ ai_gen_id }} {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+    margin: 0 auto 16px;
+    color: {{ block.settings.icon_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-contact-icon-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1.5;
+  }
+
+  .ai-contact-icon-{{ ai_gen_id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .ai-contact-heading-{{ ai_gen_id }} {
+    font-size: {{ block.settings.heading_size }}px;
+    font-weight: 600;
+    color: {{ block.settings.heading_color }};
+    margin: 0 0 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-contact-link-{{ ai_gen_id }} {
+    display: inline-block;
+    font-size: {{ block.settings.text_size }}px;
+    color: {{ block.settings.text_color }};
+    text-decoration: none;
+    transition: color 0.3s ease;
+    word-break: break-word;
+  }
+
+  .ai-contact-link-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.link_hover_color }};
+  }
+
+  .ai-contact-text-{{ ai_gen_id }} {
+    font-size: {{ block.settings.text_size }}px;
+    color: {{ block.settings.text_color }};
+    word-break: break-word;
+  }
+
+  .ai-contact-button-{{ ai_gen_id }} {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 24px;
+    background-color: {{ block.settings.button_background }};
+    color: {{ block.settings.button_text_color }};
+    border: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+  }
+
+  .ai-contact-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_background }};
+  }
+{% endstyle %}
+
+<contact-info-{{ ai_gen_id }} class="ai-contact-info-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-contact-info-grid-{{ ai_gen_id }}">
+    <div class="ai-contact-card-{{ ai_gen_id }}">
+      <div class="ai-contact-icon-{{ ai_gen_id }}">
+        {% if block.settings.phone_icon != blank %}
+          <img src="{{ block.settings.phone_icon | image_url: width: 200 }}" alt="Phone icon" loading="lazy">
+        {% else %}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        {% endif %}
+      </div>
+      <h3 class="ai-contact-heading-{{ ai_gen_id }}">{{ block.settings.phone_heading }}</h3>
+      {% if block.settings.phone_link != blank %}
+        <a href="{{ block.settings.phone_link }}" class="ai-contact-link-{{ ai_gen_id }}">
+          {{ block.settings.phone_text }}
+        </a>
+      {% elsif block.settings.phone_text != blank %}
+        <div class="ai-contact-text-{{ ai_gen_id }}">{{ block.settings.phone_text }}</div>
+      {% else %}
+        <span class="ai-contact-text-{{ ai_gen_id }}">Add phone number</span>
+      {% endif %}
+    </div>
+
+    <div class="ai-contact-card-{{ ai_gen_id }}">
+      <div class="ai-contact-icon-{{ ai_gen_id }}">
+        {% if block.settings.whatsapp_icon != blank %}
+          <img src="{{ block.settings.whatsapp_icon | image_url: width: 200 }}" alt="WhatsApp icon" loading="lazy">
+        {% else %}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        {% endif %}
+      </div>
+      <h3 class="ai-contact-heading-{{ ai_gen_id }}">{{ block.settings.whatsapp_heading }}</h3>
+      {% if block.settings.whatsapp_link != blank %}
+        <a href="{{ block.settings.whatsapp_link }}" target="_blank" rel="noopener noreferrer" class="ai-contact-link-{{ ai_gen_id }}">
+          {{ block.settings.whatsapp_text }}
+        </a>
+      {% elsif block.settings.whatsapp_text != blank %}
+        <div class="ai-contact-text-{{ ai_gen_id }}">{{ block.settings.whatsapp_text }}</div>
+      {% else %}
+        <span class="ai-contact-text-{{ ai_gen_id }}">Add WhatsApp number</span>
+      {% endif %}
+    </div>
+
+    <div class="ai-contact-card-{{ ai_gen_id }}">
+      <div class="ai-contact-icon-{{ ai_gen_id }}">
+        {% if block.settings.email_icon != blank %}
+          <img src="{{ block.settings.email_icon | image_url: width: 200 }}" alt="Email icon" loading="lazy">
+        {% else %}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        {% endif %}
+      </div>
+      <h3 class="ai-contact-heading-{{ ai_gen_id }}">{{ block.settings.email_heading }}</h3>
+      {% if block.settings.email_link != blank %}
+        <a href="{{ block.settings.email_link }}" class="ai-contact-link-{{ ai_gen_id }}">
+          {{ block.settings.email_text }}
+        </a>
+      {% elsif block.settings.email_text != blank %}
+        <div class="ai-contact-text-{{ ai_gen_id }}">{{ block.settings.email_text }}</div>
+      {% else %}
+        <span class="ai-contact-text-{{ ai_gen_id }}">Add email address</span>
+      {% endif %}
+    </div>
+
+    <div class="ai-contact-card-{{ ai_gen_id }}">
+      <div class="ai-contact-icon-{{ ai_gen_id }}">
+        {% if block.settings.address_icon != blank %}
+          <img src="{{ block.settings.address_icon | image_url: width: 200 }}" alt="Address icon" loading="lazy">
+        {% else %}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        {% endif %}
+      </div>
+      <h3 class="ai-contact-heading-{{ ai_gen_id }}">{{ block.settings.address_heading }}</h3>
+      {% if block.settings.address_text != blank %}
+        <div class="ai-contact-text-{{ ai_gen_id }}">
+          {{ block.settings.address_text }}
+        </div>
+      {% else %}
+        <span class="ai-contact-text-{{ ai_gen_id }}">Add address</span>
+      {% endif %}
+    </div>
+
+    <div class="ai-contact-card-{{ ai_gen_id }}">
+      <div class="ai-contact-icon-{{ ai_gen_id }}">
+        {% if block.settings.pickup_icon != blank %}
+          <img src="{{ block.settings.pickup_icon | image_url: width: 200 }}" alt="Pickup location icon" loading="lazy">
+        {% else %}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="10" r="3"></circle>
+            <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"></path>
+          </svg>
+        {% endif %}
+      </div>
+      <h3 class="ai-contact-heading-{{ ai_gen_id }}">{{ block.settings.pickup_heading }}</h3>
+      {% if block.settings.pickup_text != blank %}
+        <div class="ai-contact-text-{{ ai_gen_id }}">
+          {{ block.settings.pickup_text }}
+        </div>
+      {% else %}
+        <span class="ai-contact-text-{{ ai_gen_id }}">Add pickup location</span>
+      {% endif %}
+      {% if block.settings.pickup_maps_link != blank %}
+        <a href="{{ block.settings.pickup_maps_link }}" target="_blank" rel="noopener noreferrer" class="ai-contact-button-{{ ai_gen_id }}">
+          View on Maps
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</contact-info-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class ContactInfo{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.style.display = 'block';
+      }
+    }
+
+    customElements.define('contact-info-{{ ai_gen_id }}', ContactInfo{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Contact information",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Phone"
+    },
+    {
+      "type": "image_picker",
+      "id": "phone_icon",
+      "label": "Custom icon"
+    },
+    {
+      "type": "text",
+      "id": "phone_heading",
+      "label": "Heading",
+      "default": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "phone_text",
+      "label": "Display text",
+      "default": "+92 300 1234567"
+    },
+    {
+      "type": "url",
+      "id": "phone_link",
+      "label": "Phone link",
+      "info": "Example: tel:+923001234567"
+    },
+    {
+      "type": "header",
+      "content": "WhatsApp"
+    },
+    {
+      "type": "image_picker",
+      "id": "whatsapp_icon",
+      "label": "Custom icon"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_heading",
+      "label": "Heading",
+      "default": "WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_text",
+      "label": "Display text",
+      "default": "+92 300 1234567"
+    },
+    {
+      "type": "url",
+      "id": "whatsapp_link",
+      "label": "WhatsApp link",
+      "info": "Example: https://wa.me/923001234567"
+    },
+    {
+      "type": "header",
+      "content": "Email"
+    },
+    {
+      "type": "image_picker",
+      "id": "email_icon",
+      "label": "Custom icon"
+    },
+    {
+      "type": "text",
+      "id": "email_heading",
+      "label": "Heading",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "email_text",
+      "label": "Display text",
+      "default": "hello@thelovelanguage.pk"
+    },
+    {
+      "type": "url",
+      "id": "email_link",
+      "label": "Email link",
+      "info": "Example: mailto:hello@thelovelanguage.pk"
+    },
+    {
+      "type": "header",
+      "content": "Address"
+    },
+    {
+      "type": "image_picker",
+      "id": "address_icon",
+      "label": "Custom icon"
+    },
+    {
+      "type": "text",
+      "id": "address_heading",
+      "label": "Heading",
+      "default": "Address"
+    },
+    {
+      "type": "textarea",
+      "id": "address_text",
+      "label": "Address",
+      "default": "123 Main Street, Karachi, Pakistan"
+    },
+    {
+      "type": "header",
+      "content": "Pickup location"
+    },
+    {
+      "type": "image_picker",
+      "id": "pickup_icon",
+      "label": "Custom icon"
+    },
+    {
+      "type": "text",
+      "id": "pickup_heading",
+      "label": "Heading",
+      "default": "Pickup location"
+    },
+    {
+      "type": "textarea",
+      "id": "pickup_text",
+      "label": "Pickup address",
+      "default": "456 Store Avenue, Karachi, Pakistan"
+    },
+    {
+      "type": "url",
+      "id": "pickup_maps_link",
+      "label": "Google Maps link"
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Border color",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "range",
+      "id": "card_border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Card shadow"
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_horizontal",
+      "label": "Horizontal offset",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_vertical",
+      "label": "Vertical offset",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_blur",
+      "label": "Blur",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "card_shadow_color",
+      "label": "Shadow color",
+      "default": "#00000015"
+    },
+    {
+      "type": "header",
+      "content": "Icon"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Size",
+      "min": 24,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Color",
+      "default": "#c15045",
+      "info": "Only applies to default SVG icons"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Link hover color",
+      "default": "#c15045"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Hover background",
+      "default": "#c15045"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact information"
+    }
+  ]
+}
+{% endschema %}

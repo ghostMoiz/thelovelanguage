@@ -28,7 +28,7 @@
             "thumbnail_radius": 0,
             "aspect_ratio": "1/1.25",
             "constrain_to_viewport": true,
-            "media_fit": "cover",
+            "media_fit": "contain",
             "media_radius": 0,
             "extend_media": true,
             "zoom": true,
@@ -116,7 +116,7 @@
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
-                    "type_preset": "h3",
+                    "type_preset": "h2",
                     "font": "var(--font-body--family)",
                     "font_size": "1rem",
                     "line_height": "normal",
@@ -268,6 +268,26 @@
               },
               "block_order": []
             },
+            "product_custom_property_EQmyzb": {
+              "type": "product-custom-property",
+              "name": "t:names.product_custom_property",
+              "settings": {
+                "property_heading": "",
+                "property_description": "",
+                "property_key": "Special instructions",
+                "input_type": "text",
+                "max_length": 100,
+                "checkbox_label": "Include gift wrapping",
+                "required": false,
+                "placeholder": "Enter your special instructions",
+                "placeholder_textarea": "Enter your special instructions",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
             "divider": {
               "type": "_divider",
               "name": "t:names.divider",
@@ -311,13 +331,16 @@
             "group",
             "variant_picker",
             "buy_buttons",
+            "product_custom_property_EQmyzb",
             "divider",
             "text"
           ]
         }
       },
       "custom_css": [
-        ".product-media-container--image {background-color: #e3e2de;}"
+        ".product-media-container--image {background-color: #e3e2de;}",
+        ".product-media-container:not(.dialog-zoomed-gallery *) .product-media deferred-media video,.product-media-container:not(.dialog-zoomed-gallery *) .product-media deferred-media iframe {object-fit: contain !important;}",
+        ".media-fit-cover :is(img, video, iframe, .deferred-media__poster-image) {object-fit: contain !important;}"
       ],
       "settings": {
         "content_width": "content-center-aligned",

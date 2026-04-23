@@ -1,0 +1,851 @@
+{% doc %}
+  @prompt
+    "Create a 4-column responsive footer section for my Shopify store with the following layout:
+    
+    Column 1 (Navigation): Title it 'Quick Links' and include a menu for Search, Privacy Policy, and Terms of Service.
+    
+    Column 2 (Support): Title it 'Customer Care' and include a menu for Track Order, FAQs, and Contact Us.
+    
+    Column 3 (Get in Touch): Include a header 'Reach Out' with placeholders for Phone Number, WhatsApp, Email Address, Physical Store Address, and a specific Pickup Address.
+    
+    Column 4 (Newsletter): Include a 'Join Our Community' header, a short description encouraging sign-ups, and an email input field with a 'Subscribe' button.
+    
+    Ensure the design is mobile-responsive, stacking the columns vertically on smaller screens and aligning them horizontally on desktop."
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-footer-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    background-color: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    padding: {{ block.settings.padding_top }}px {{ block.settings.padding_horizontal }}px {{ block.settings.padding_bottom }}px;
+  }
+
+  .ai-footer-container-{{ ai_gen_id }} {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .ai-footer-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: {{ block.settings.column_gap }}px;
+  }
+
+  .ai-footer-column-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.item_spacing }}px;
+  }
+
+  .ai-footer-heading-{{ ai_gen_id }} {
+    font-size: {{ block.settings.heading_size }}px;
+    font-weight: 600;
+    margin: 0 0 {{ block.settings.heading_margin }}px;
+    color: {{ block.settings.heading_color }};
+    text-transform: {{ block.settings.heading_text_transform }};
+  }
+
+  .ai-footer-menu-{{ ai_gen_id }} {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.link_spacing }}px;
+  }
+
+  .ai-footer-menu-item-{{ ai_gen_id }} {
+    margin: 0;
+  }
+
+  .ai-footer-link-{{ ai_gen_id }} {
+    color: {{ block.settings.link_color }};
+    text-decoration: none;
+    font-size: {{ block.settings.link_size }}px;
+    transition: color 0.3s ease;
+  }
+
+  .ai-footer-link-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.link_hover_color }};
+  }
+
+  .ai-footer-contact-item-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ai-footer-contact-label-{{ ai_gen_id }} {
+    font-size: {{ block.settings.label_size }}px;
+    font-weight: 600;
+    color: {{ block.settings.heading_color }};
+  }
+
+  .ai-footer-contact-value-{{ ai_gen_id }} {
+    font-size: {{ block.settings.link_size }}px;
+    color: {{ block.settings.text_color }};
+    line-height: 1.5;
+  }
+
+  .ai-footer-contact-link-{{ ai_gen_id }} {
+    color: {{ block.settings.link_color }};
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .ai-footer-contact-link-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.link_hover_color }};
+  }
+
+  .ai-footer-newsletter-description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.link_size }}px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .ai-footer-form-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ai-footer-input-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ai-footer-input-{{ ai_gen_id }} {
+    flex: 1;
+    padding: 12px 16px;
+    border: {{ block.settings.input_border_width }}px solid {{ block.settings.input_border_color }};
+    border-radius: {{ block.settings.input_border_radius }}px;
+    background-color: {{ block.settings.input_background }};
+    color: {{ block.settings.input_text_color }};
+    font-size: {{ block.settings.link_size }}px;
+  }
+
+  .ai-footer-input-{{ ai_gen_id }}::placeholder {
+    color: {{ block.settings.input_placeholder_color }};
+  }
+
+  .ai-footer-input-{{ ai_gen_id }}:focus {
+    outline: none;
+    border-color: {{ block.settings.input_focus_border_color }};
+  }
+
+  .ai-footer-button-{{ ai_gen_id }} {
+    padding: 12px 24px;
+    background-color: {{ block.settings.button_background }};
+    color: {{ block.settings.button_text_color }};
+    border: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    font-size: {{ block.settings.link_size }}px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .ai-footer-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_background }};
+  }
+
+  .ai-footer-message-{{ ai_gen_id }} {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .ai-footer-success-{{ ai_gen_id }} {
+    color: {{ block.settings.success_color }};
+  }
+
+  .ai-footer-error-{{ ai_gen_id }} {
+    color: {{ block.settings.error_color }};
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-footer-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: {{ block.settings.column_gap_mobile }}px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-footer-grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: {{ block.settings.column_gap_mobile }}px;
+    }
+
+    .ai-footer-{{ ai_gen_id }} {
+      padding: {{ block.settings.padding_top_mobile }}px {{ block.settings.padding_horizontal_mobile }}px {{ block.settings.padding_bottom_mobile }}px;
+    }
+
+    .ai-footer-input-wrapper-{{ ai_gen_id }} {
+      flex-direction: column;
+    }
+
+    .ai-footer-button-{{ ai_gen_id }} {
+      width: 100%;
+    }
+  }
+
+  .ai-footer-socials {
+  display: flex;
+  flex-direction: row; /* force horizontal */
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.ai-footer-social-link-{{ ai_gen_id }} {
+  font-size: {{ block.settings.link_size }}px;
+  color: {{ block.settings.link_color }};
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.ai-footer-social-link-{{ ai_gen_id }}:hover {
+  color: {{ block.settings.link_hover_color }};
+}
+
+.ai-footer-social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: {{ section.settings.link_color }};
+  transition: all 0.3s ease;
+}
+
+.ai-footer-social-icon:hover {
+  background: {{ section.settings.link_color }};
+  color: {{ section.settings.background_color }};
+  transform: translateY(-3px);
+}
+{% endstyle %}
+
+<footer-section-{{ ai_gen_id }} class="ai-footer-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-footer-container-{{ ai_gen_id }}">
+    <div class="ai-footer-grid-{{ ai_gen_id }}">
+
+      <!-- Column 1: Quick Links -->
+      <div class="ai-footer-column-{{ ai_gen_id }}">
+        <h3 class="ai-footer-heading-{{ ai_gen_id }}">{{ block.settings.column1_heading }}</h3>
+        <ul class="ai-footer-menu-{{ ai_gen_id }}">
+          {% for link in linklists[block.settings.column1_menu].links %}
+            <li class="ai-footer-menu-item-{{ ai_gen_id }}">
+              <a href="{{ link.url }}" class="ai-footer-link-{{ ai_gen_id }}">{{ link.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Column 2: Customer Care -->
+      <div class="ai-footer-column-{{ ai_gen_id }}">
+        <h3 class="ai-footer-heading-{{ ai_gen_id }}">{{ block.settings.column2_heading }}</h3>
+        <ul class="ai-footer-menu-{{ ai_gen_id }}">
+          {% for link in linklists[block.settings.column2_menu].links %}
+            <li class="ai-footer-menu-item-{{ ai_gen_id }}">
+              <a href="{{ link.url }}" class="ai-footer-link-{{ ai_gen_id }}">{{ link.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Column 3: Get in Touch -->
+      <div class="ai-footer-column-{{ ai_gen_id }}">
+        <h3 class="ai-footer-heading-{{ ai_gen_id }}">{{ block.settings.column3_heading }}</h3>
+
+        {% if block.settings.phone_number != blank %}
+          <div class="ai-footer-contact-item-{{ ai_gen_id }}">
+            <span class="ai-footer-contact-label-{{ ai_gen_id }}">Phone</span>
+            <a href="tel:{{ block.settings.phone_number }}" class="ai-footer-contact-link-{{ ai_gen_id }}">{{ block.settings.phone_number }}</a>
+          </div>
+        {% endif %}
+
+        {% if block.settings.whatsapp_number != blank %}
+          <div class="ai-footer-contact-item-{{ ai_gen_id }}">
+            <span class="ai-footer-contact-label-{{ ai_gen_id }}">WhatsApp</span>
+            <a href="https://wa.me/{{ block.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}" class="ai-footer-contact-link-{{ ai_gen_id }}" target="_blank" rel="noopener">{{ block.settings.whatsapp_number }}</a>
+          </div>
+        {% endif %}
+
+        {% if block.settings.email_address != blank %}
+          <div class="ai-footer-contact-item-{{ ai_gen_id }}">
+            <span class="ai-footer-contact-label-{{ ai_gen_id }}">Email</span>
+            <a href="mailto:{{ block.settings.email_address }}" class="ai-footer-contact-link-{{ ai_gen_id }}">{{ block.settings.email_address }}</a>
+          </div>
+        {% endif %}
+
+        {% if block.settings.store_address != blank %}
+          <div class="ai-footer-contact-item-{{ ai_gen_id }}">
+            <span class="ai-footer-contact-label-{{ ai_gen_id }}">Store Address</span>
+            <span class="ai-footer-contact-value-{{ ai_gen_id }}">{{ block.settings.store_address }}</span>
+          </div>
+        {% endif %}
+
+        {% if block.settings.pickup_address != blank %}
+          <div class="ai-footer-contact-item-{{ ai_gen_id }}">
+            <span class="ai-footer-contact-label-{{ ai_gen_id }}">Pickup Address</span>
+            <span class="ai-footer-contact-value-{{ ai_gen_id }}">{{ block.settings.pickup_address }}</span>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Column 4: Newsletter -->
+      <div class="ai-footer-column-{{ ai_gen_id }}">
+        <h3 class="ai-footer-heading-{{ ai_gen_id }}">{{ block.settings.column4_heading }}</h3>
+        {% if block.settings.newsletter_description != blank %}
+          <p class="ai-footer-newsletter-description-{{ ai_gen_id }}">{{ block.settings.newsletter_description }}</p>
+        {% endif %}
+
+        {%- assign footer_form_class = 'ai-footer-form-' | append: ai_gen_id -%}
+        {%- form 'customer', class: footer_form_class -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="ai-footer-input-wrapper-{{ ai_gen_id }}">
+            <input
+              type="email"
+              name="contact[email]"
+              class="ai-footer-input-{{ ai_gen_id }}"
+              value="{{ form.email }}"
+              aria-required="true"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              {% if form.errors %}
+                aria-invalid="true"
+                aria-describedby="ai-footer-error-{{ ai_gen_id }}"
+              {% endif %}
+              {% if form.posted_successfully? %}
+                aria-describedby="ai-footer-success-{{ ai_gen_id }}"
+              {% endif %}
+              placeholder="{{ block.settings.email_placeholder }}"
+              required
+            >
+            <button type="submit" class="ai-footer-button-{{ ai_gen_id }}">
+              {{ block.settings.button_text }}
+            </button>
+          </div>
+          {%- if form.errors -%}
+            <div id="ai-footer-error-{{ ai_gen_id }}" class="ai-footer-message-{{ ai_gen_id }} ai-footer-error-{{ ai_gen_id }}">
+              {{ form.errors.messages.email }}
+            </div>
+          {%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <div id="ai-footer-success-{{ ai_gen_id }}" class="ai-footer-message-{{ ai_gen_id }} ai-footer-success-{{ ai_gen_id }}">
+              {{ block.settings.success_message }}
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+
+        {% if block.settings.show_socials %}
+<div class="ai-footer-socials">
+
+  <!-- Instagram -->
+  <a href="{{ section.settings.instagram }}" target="_blank" class="ai-footer-social-icon">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3zm5 3.5A5.5 5.5 0 1 0 17.5 13 5.5 5.5 0 0 0 12 7.5zm0 2A3.5 3.5 0 1 1 8.5 13 3.5 3.5 0 0 1 12 9.5zm4.8-3.3a1.2 1.2 0 1 0 1.2 1.2 1.2 1.2 0 0 0-1.2-1.2z"/>
+    </svg>
+  </a>
+
+  <!-- Facebook -->
+  <a href="#" target="_blank" class="ai-footer-social-icon">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M13 22v-8h3l1-4h-4V7c0-1.2.3-2 2-2h2V1.5C16.6 1.2 15.3 1 14 1c-3 0-5 1.8-5 5v3H6v4h3v8z"/>
+    </svg>
+  </a>
+
+  <!-- Pinterest -->
+  <a href="#" target="_blank" class="ai-footer-social-icon">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M12 2C6.5 2 2 6.2 2 11.4c0 3.5 2 6.6 5.2 7.8-.1-.7-.2-1.8 0-2.6l1-4.3s-.2-.5-.2-1.2c0-1.1.6-1.9 1.4-1.9.7 0 1 .5 1 1.1 0 .7-.4 1.7-.6 2.6-.2.8.4 1.5 1.2 1.5 1.5 0 2.6-1.6 2.6-3.9 0-2-1.4-3.5-3.5-3.5-2.4 0-3.8 1.8-3.8 3.6 0 .7.3 1.5.7 1.9.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.1-.5-1.8-2-1.8-3.3 0-2.7 2-5.2 5.8-5.2 3 0 5.4 2.1 5.4 5 0 3-1.9 5.4-4.6 5.4-.9 0-1.8-.5-2.1-1.1l-.6 2.3c-.2.7-.6 1.6-.9 2.2.7.2 1.5.3 2.3.3 5.5 0 10-4.2 10-9.4S17.5 2 12 2z"/>
+    </svg>
+  </a>
+
+  <!-- TikTok -->
+  <a href="#" target="_blank" class="ai-footer-social-icon">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M16 3c.4 2.1 2.1 3.8 4 4v3c-1.5 0-2.9-.5-4-1.3V15a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3a3 3 0 1 0 3 3V3h2z"/>
+    </svg>
+  </a>
+
+</div>
+{% endif %}
+      </div>
+
+    </div>
+  </div>
+</footer-section-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class FooterSection{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.form = this.querySelector('.ai-footer-form-{{ ai_gen_id }}');
+        if (this.form) {
+          this.setupFormValidation();
+        }
+      }
+
+      setupFormValidation() {
+        this.form.addEventListener('submit', (event) => {
+          const emailInput = this.form.querySelector('input[type="email"]');
+          if (!emailInput.validity.valid) {
+            event.preventDefault();
+            emailInput.focus();
+          }
+        });
+      }
+    }
+
+    customElements.define('footer-section-{{ ai_gen_id }}', FooterSection{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Footer 4-column",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Column 1 - Quick Links"
+    },
+    {
+      "type": "text",
+      "id": "column1_heading",
+      "label": "Heading",
+      "default": "Quick Links"
+    },
+    {
+      "type": "link_list",
+      "id": "column1_menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Column 2 - Customer Care"
+    },
+    {
+      "type": "text",
+      "id": "column2_heading",
+      "label": "Heading",
+      "default": "Customer Care"
+    },
+    {
+      "type": "link_list",
+      "id": "column2_menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Column 3 - Get in Touch"
+    },
+    {
+      "type": "text",
+      "id": "column3_heading",
+      "label": "Heading",
+      "default": "Reach Out"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone number"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp number"
+    },
+    {
+      "type": "text",
+      "id": "email_address",
+      "label": "Email address"
+    },
+    {
+      "type": "textarea",
+      "id": "store_address",
+      "label": "Store address"
+    },
+    {
+      "type": "textarea",
+      "id": "pickup_address",
+      "label": "Pickup address"
+    },
+    {
+      "type": "header",
+      "content": "Column 4 - Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "column4_heading",
+      "label": "Heading",
+      "default": "Join Our Community"
+    },
+{
+  "type": "checkbox",
+  "id": "show_socials",
+  "label": "Show social media links",
+  "default": true
+},
+{
+  "type": "url",
+  "id": "instagram",
+  "label": "Instagram URL"
+},
+{
+  "type": "url",
+  "id": "facebook",
+  "label": "Facebook URL"
+},
+{
+  "type": "url",
+  "id": "pinterest",
+  "label": "Pinterest URL"
+},
+{
+  "type": "url",
+  "id": "tiktok",
+  "label": "TikTok URL"
+}
+    ,
+    {
+      "type": "textarea",
+      "id": "newsletter_description",
+      "label": "Description",
+      "default": "Subscribe to get special offers and updates."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks for subscribing!"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap (desktop)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "column_gap_mobile",
+      "label": "Column gap (mobile)",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "item_spacing",
+      "label": "Item spacing",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "link_spacing",
+      "label": "Link spacing",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top (desktop)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom (desktop)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Horizontal (desktop)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top (mobile)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom (mobile)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal_mobile",
+      "label": "Horizontal (mobile)",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#202020"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Links",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Links hover",
+      "default": "#acacac"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "heading_margin",
+      "label": "Heading margin",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "link_size",
+      "label": "Link size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Label size",
+      "min": 12,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "header",
+      "content": "Newsletter form"
+    },
+    {
+      "type": "color",
+      "id": "input_background",
+      "label": "Input background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "Input text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Input border",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "input_focus_border_color",
+      "label": "Input focus border",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "input_placeholder_color",
+      "label": "Input placeholder",
+      "default": "#999999"
+    },
+    {
+      "type": "range",
+      "id": "input_border_width",
+      "label": "Input border width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "input_border_radius",
+      "label": "Input border radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Button hover background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button border radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "success_color",
+      "label": "Success message",
+      "default": "#4caf50"
+    },
+    {
+      "type": "color",
+      "id": "error_color",
+      "label": "Error message",
+      "default": "#f44336"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer 4-column"
+    }
+  ]
+}
+{% endschema %}
