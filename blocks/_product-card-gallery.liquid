@@ -72,7 +72,8 @@
         preload="auto"
         poster="{{ video_media.preview_image | img_url: '500x' }}"
         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
-        <source src="{{ video_media.sources[1].url }}" type="video/mp4">
+        {% comment %} <source src="{{ video_media.sources[1].url }}" type="video/mp4"> {% endcomment %}
+         <source data-src="{{ video_media.sources[1].url }}" type="video/mp4">
         {% if video_media.sources[0] %}
           <source src="{{ video_media.sources[0].url }}" type="video/webm">
         {% endif %}
@@ -98,9 +99,9 @@
   object-fit: cover;
 }
 
-.video-card-gallery:hover .product-card-video {
+{% comment %} .video-card-gallery:hover .product-card-video {
   transform: scale(1.05);
-}
+} {% endcomment %}
 </style>
 {% schema %}
 {
