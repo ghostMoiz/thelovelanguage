@@ -609,10 +609,10 @@
           "settings": {
             "desktop_columns": 3,
             "phone_heading": "Phone",
-            "phone_text": "+92 300 1234567",
+            "phone_text": "+92 339 4089006",
             "phone_link": "tel:+923394089006",
             "whatsapp_heading": "WhatsApp",
-            "whatsapp_text": "+92 300 1234567",
+            "whatsapp_text": "+92 339 4089006",
             "whatsapp_link": "https://wa.me/923394089006",
             "email_heading": "Email",
             "email_text": "thelovelanguage.pk@gmaill.com",
@@ -629,7 +629,7 @@
             "card_shadow_horizontal": 0,
             "card_shadow_vertical": 2,
             "card_shadow_blur": 8,
-            "card_shadow_color": "#00000015",
+            "card_shadow_color": "#00000014",
             "icon_size": 48,
             "icon_color": "#cbbba1",
             "heading_size": 18,
@@ -647,6 +647,7 @@
         "text_q88QF8": {
           "type": "text",
           "name": "t:names.heading",
+          "disabled": true,
           "settings": {
             "text": "<h2>SUBMIT QUERY</h2>",
             "width": "fit-content",
@@ -672,6 +673,7 @@
         },
         "contact_form_UwiCkQ": {
           "type": "contact-form",
+          "disabled": true,
           "settings": {
             "width": "custom",
             "custom_width": 60,

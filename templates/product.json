@@ -330,7 +330,7 @@
                 "accordion_row_arq6YL": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "PRODUCT DESCRIPTION",
+                    "heading": "<b>PRODUCT DESCRIPTION</b>",
                     "open_by_default": true,
                     "icon": "none",
                     "width": 20

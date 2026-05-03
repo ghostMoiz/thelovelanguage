@@ -189,13 +189,14 @@
       "name": "t:names.hero_bottom_aligned",
       "settings": {
         "media_type_1": "image",
-        "image_1": "shopify://shop_images/WhatsApp_Image_2026-04-08_at_3.47.05_AM.jpg",
-        "media_type_2": "image",
+        "image_1": "shopify://shop_images/he-love-language-personalized-nikah-nama-gift-box-pakistan-lahore_1.webp",
+        "media_type_2": "video",
         "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
+        "custom_mobile_media": true,
         "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/banner-mobile_1.webp",
         "media_type_2_mobile": "image",
-        "link": "",
+        "link": "shopify://collections/gifting",
         "open_in_new_tab": false,
         "content_direction": "column",
         "vertical_on_mobile": true,
@@ -655,7 +656,6 @@
           "type": "_slide",
           "settings": {
             "media_type_1": "image",
-            "image_1": "shopify://shop_images/Gemini_Generated_Image_be1woebe1woebe1w.png",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -852,6 +852,7 @@
         "slide_NRkAW8",
         "slide_7B3acr"
       ],
+      "disabled": true,
       "name": "t:names.slideshow_full_frame",
       "settings": {
         "display_mode": "full_frame",
