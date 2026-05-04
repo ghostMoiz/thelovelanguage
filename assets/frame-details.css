@@ -1,0 +1,119 @@
+.frame-details {
+  margin-bottom: 24px;
+}
+
+.frame-details__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.frame-details__upload-area {
+  border: 2px dashed var(--color-input-border);
+  border-radius: var(--style-border-radius-inputs);
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  background-color: var(--color-input-background);
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.frame-details__upload-area:hover {
+  border-color: var(--color-foreground);
+  background-color: var(--color-input-hover-background);
+}
+
+.frame-details__upload-area--dragover {
+  border-color: var(--color-foreground);
+  background-color: var(--color-input-hover-background);
+}
+
+.frame-details__upload-area--error {
+  border-color: red;
+}
+
+.frame-details__file-input {
+  display: none;
+}
+
+.frame-details__upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-foreground);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.frame-details__upload-text {
+  font-size: var(--font-paragraph--size);
+  font-family: var(--font-paragraph--family);
+  margin: 0;
+}
+
+.frame-details__upload-subtext {
+  font-size: 13px;
+  font-family: var(--font-paragraph--family);
+  margin: 0;
+}
+
+/* Previews grid */
+.frame-details__previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+}
+
+.frame-details__preview-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--style-border-radius-inputs);
+  border: 1px solid var(--color-input-border);
+}
+
+/* Actions row */
+.frame-details__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.frame-details__remove-btn {
+  font-size: 13px;
+  font-family: var(--font-paragraph--family);
+  color: var(--color-foreground);
+  background: none;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--style-border-radius-inputs);
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.frame-details__remove-btn:hover {
+  background-color: var(--color-input-hover-background);
+}
+
+.frame-details__count {
+  font-size: 13px;
+  font-family: var(--font-paragraph--family);
+  color: var(--color-foreground);
+  opacity: 0.6;
+}
+
+.frame-details__error {
+  display: none;
+  color: red;
+  font-size: 13px;
+  font-family: var(--font-paragraph--family);
+}

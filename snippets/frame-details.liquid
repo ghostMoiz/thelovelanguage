@@ -1,0 +1,262 @@
+{{ 'frame-details.css' | asset_url | stylesheet_tag }}
+
+{% assign max_images = max_images | plus: 0 %}
+{% if max_images == 0 %}{% assign max_images = 1 %}{% endif %}
+
+<div class="frame-details">
+  <div class="frame-details__field">
+
+    <div class="frame-details__upload-area" id="upload-area">
+      <input
+        class="frame-details__file-input"
+        type="file"
+        id="frame-image-input"
+        accept="image/*"
+        multiple
+      >
+
+      <div class="frame-details__upload-placeholder" id="upload-placeholder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+        </svg>
+        <p class="frame-details__upload-text">Click to upload your images</p>
+        <p class="frame-details__upload-subtext">Select up to {{ max_images }} images — JPG, PNG, WEBP — max 10MB each</p>
+      </div>
+
+      <div class="frame-details__previews" id="previews-grid" style="display: none;"></div>
+    </div>
+
+    <div class="frame-details__actions" id="upload-actions" style="display: none;">
+      <button class="frame-details__remove-btn" id="remove-all" type="button">
+        Remove all
+      </button>
+      <span class="frame-details__count" id="upload-count"></span>
+    </div>
+
+    <span class="frame-details__error" id="image-error" style="display: none;">
+      Please upload at least one image
+    </span>
+
+    <div id="hidden-urls"></div>
+
+    <input type="hidden" id="upload-status" value="idle">
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    const CLOUD_NAME    = 'dwsajmplm';
+    const UPLOAD_PRESET = 'frames';
+    const MAX_IMAGES    = {{ max_images }};
+
+    const fileInput     = document.getElementById('frame-image-input');
+    const uploadArea    = document.getElementById('upload-area');
+    const placeholder   = document.getElementById('upload-placeholder');
+    const previewsGrid  = document.getElementById('previews-grid');
+    const uploadActions = document.getElementById('upload-actions');
+    const uploadCount   = document.getElementById('upload-count');
+    const removeAllBtn  = document.getElementById('remove-all');
+    const imageError    = document.getElementById('image-error');
+    const hiddenUrls    = document.getElementById('hidden-urls');
+    const uploadStatus  = document.getElementById('upload-status');
+
+    let uploadedUrls  = [];
+    let pendingCount  = 0;
+
+    // Click to open file picker
+    uploadArea.addEventListener('click', function (e) {
+      if (e.target === removeAllBtn) return;
+      fileInput.click();
+    });
+
+    // Drag and drop
+    uploadArea.addEventListener('dragover', function (e) {
+      e.preventDefault();
+      uploadArea.classList.add('frame-details__upload-area--dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', function () {
+      uploadArea.classList.remove('frame-details__upload-area--dragover');
+    });
+
+    uploadArea.addEventListener('drop', function (e) {
+      e.preventDefault();
+      uploadArea.classList.remove('frame-details__upload-area--dragover');
+      handleFiles(Array.from(e.dataTransfer.files));
+    });
+
+    // Files selected
+    fileInput.addEventListener('change', function () {
+      handleFiles(Array.from(fileInput.files));
+    });
+
+    function handleFiles(files) {
+      // Enforce max limit
+      if (files.length > MAX_IMAGES) {
+        showError('You can upload a maximum of ' + MAX_IMAGES + ' images');
+        return;
+      }
+
+      // Validate each file
+      for (let i = 0; i < files.length; i++) {
+        if (!files[i].type.startsWith('image/')) {
+          showError('File "' + files[i].name + '" is not a valid image');
+          return;
+        }
+        if (files[i].size > 10 * 1024 * 1024) {
+          showError('"' + files[i].name + '" exceeds 10MB limit');
+          return;
+        }
+      }
+
+      hideError();
+      resetPreviews();
+
+      placeholder.style.display  = 'none';
+      previewsGrid.style.display = 'grid';
+      uploadActions.style.display = 'flex';
+      uploadStatus.value = 'uploading';
+
+      pendingCount  = files.length;
+      uploadedUrls  = [];
+
+      files.forEach(function (file, index) {
+        // Show local preview
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.className = 'frame-details__preview-img';
+          img.id = 'preview-' + index;
+          previewsGrid.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+
+        // Upload to Cloudinary
+        uploadToCloudinary(file, index);
+      });
+
+      updateCount(files.length);
+    }
+
+    function uploadToCloudinary(file, index) {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', UPLOAD_PRESET);
+
+      fetch('https://api.cloudinary.com/v1_1/' + CLOUD_NAME + '/image/upload', {
+        method: 'POST',
+        body: formData
+      })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.secure_url) {
+          uploadedUrls[index] = data.secure_url;
+          pendingCount--;
+
+          if (pendingCount === 0) {
+            // All uploads done — inject hidden inputs
+            hiddenUrls.innerHTML = '';
+            uploadedUrls.forEach(function (url, i) {
+              const hidden = document.createElement('input');
+              hidden.type  = 'hidden';
+              hidden.name  = 'properties[Customer Image ' + (i + 1) + ']';
+              hidden.value = url;
+              hiddenUrls.appendChild(hidden);
+            });
+            uploadStatus.value = 'done';
+          }
+        } else {
+          throw new Error('Upload failed');
+        }
+      })
+      .catch(function () {
+        showError('Upload failed. Please try again.');
+        resetAll();
+      });
+    }
+
+    function updateCount(total) {
+      uploadCount.textContent = total + ' image' + (total > 1 ? 's' : '') + ' selected';
+    }
+
+    function resetPreviews() {
+      previewsGrid.innerHTML = '';
+      hiddenUrls.innerHTML   = '';
+      uploadedUrls           = [];
+      pendingCount           = 0;
+    }
+
+    function resetAll() {
+      fileInput.value             = '';
+      uploadStatus.value          = 'idle';
+      previewsGrid.style.display  = 'none';
+      uploadActions.style.display = 'none';
+      placeholder.style.display   = 'flex';
+      resetPreviews();
+    }
+
+    removeAllBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      resetAll();
+    });
+
+    function showError(msg) {
+      imageError.textContent      = msg;
+      imageError.style.display    = 'block';
+      uploadArea.classList.add('frame-details__upload-area--error');
+    }
+
+    function hideError() {
+      imageError.style.display = 'none';
+      uploadArea.classList.remove('frame-details__upload-area--error');
+    }
+
+    // Validation
+    function attachValidation() {
+      const addToCartBtn = document.querySelector('button[id^="BuyButtons-ProductSubmitButton"]');
+
+      if (!addToCartBtn) {
+        setTimeout(attachValidation, 300);
+        return;
+      }
+
+      addToCartBtn.addEventListener('click', function (e) {
+        const status = uploadStatus.value;
+
+        if (status === 'idle') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          showError('Please upload at least one image');
+          uploadArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          addToCartBtn.setAttribute('aria-disabled', 'true');
+          addToCartBtn.setAttribute('disabled', 'true');
+          setTimeout(function () {
+            addToCartBtn.removeAttribute('aria-disabled');
+            addToCartBtn.removeAttribute('disabled');
+          }, 100);
+          return false;
+        }
+
+        if (status === 'uploading') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          showError('Please wait — images are still uploading');
+          addToCartBtn.setAttribute('aria-disabled', 'true');
+          addToCartBtn.setAttribute('disabled', 'true');
+          setTimeout(function () {
+            addToCartBtn.removeAttribute('aria-disabled');
+            addToCartBtn.removeAttribute('disabled');
+          }, 100);
+          return false;
+        }
+
+      }, true);
+    }
+
+    attachValidation();
+
+  });
+</script>
