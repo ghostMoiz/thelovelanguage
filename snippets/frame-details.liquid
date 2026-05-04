@@ -159,13 +159,24 @@
           if (pendingCount === 0) {
             // All uploads done — inject hidden inputs
             hiddenUrls.innerHTML = '';
-            uploadedUrls.forEach(function (url, i) {
-              const hidden = document.createElement('input');
-              hidden.type  = 'hidden';
-              hidden.name  = 'properties[Customer Image ' + (i + 1) + ']';
-              hidden.value = url;
-              hiddenUrls.appendChild(hidden);
-            });
+uploadedUrls.forEach(function (url, i) {
+
+  // Hidden from cart UI — stores the actual Cloudinary URL
+  // Underscore prefix makes Shopify hide it from cart display
+  const hiddenUrl = document.createElement('input');
+  hiddenUrl.type  = 'hidden';
+  hiddenUrl.name  = 'properties[_Customer Image ' + (i + 1) + ']';
+  hiddenUrl.value = url;
+  hiddenUrls.appendChild(hiddenUrl);
+
+  // Visible in cart — shows clean label instead of URL
+  const visibleLabel = document.createElement('input');
+  visibleLabel.type  = 'hidden';
+  visibleLabel.name  = 'properties[Customer Image ' + (i + 1) + ']';
+  visibleLabel.value = 'Uploaded ✓';
+  hiddenUrls.appendChild(visibleLabel);
+
+});
             uploadStatus.value = 'done';
           }
         } else {
