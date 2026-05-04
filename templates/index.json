@@ -15,6 +15,7 @@
         "group_WbEVpC": {
           "type": "group",
           "name": "t:names.group",
+          "disabled": true,
           "settings": {
             "content_direction": "row",
             "vertical_on_mobile": true,
@@ -153,6 +154,7 @@
             "text_74e4yC": {
               "type": "text",
               "name": "t:names.text",
+              "disabled": true,
               "settings": {
                 "text": "<p>Personalized Hampers, <a href=\"/collections/nikkah-certificate\" title=\"Nikkah Certificate\">Nikkah Certificates</a>, <a href=\"/collections/frames\" title=\"Frames\">Frames</a> & <a href=\"/collections/gifting\" title=\"Gifting\">Gift Boxes</a> Curated with Love, Delivered Across Pakistan</p>",
                 "width": "fit-content",
@@ -188,15 +190,17 @@
       ],
       "name": "t:names.hero_bottom_aligned",
       "settings": {
-        "media_type_1": "image",
+        "media_type_1": "video",
         "image_1": "shopify://shop_images/he-love-language-personalized-nikah-nama-gift-box-pakistan-lahore_1.webp",
+        "video_1": "shopify://files/videos/Beige Minimalist Mother's Day Sale Promotional Banner.mp4",
         "media_type_2": "video",
         "stack_media_on_mobile": false,
         "custom_mobile_media": true,
-        "media_type_1_mobile": "image",
+        "media_type_1_mobile": "video",
         "image_1_mobile": "shopify://shop_images/banner-mobile_1.webp",
+        "video_1_mobile": "shopify://files/videos/Beige Minimalist Mother's Day Sale Promotional Banner (Instagram Post (3_4)).mp4",
         "media_type_2_mobile": "image",
-        "link": "shopify://collections/gifting",
+        "link": "shopify://collections/mothers-day",
         "open_in_new_tab": false,
         "content_direction": "column",
         "vertical_on_mobile": true,
@@ -210,7 +214,7 @@
         "section_height": "full-screen",
         "section_height_custom": 50,
         "color_scheme": "scheme-5",
-        "toggle_overlay": true,
+        "toggle_overlay": false,
         "overlay_color": "#0000006e",
         "overlay_style": "gradient",
         "gradient_direction": "to top",
@@ -310,8 +314,8 @@
         "section_width": "full-width",
         "gap": 12,
         "color_scheme": "",
-        "padding-block-start": 10,
-        "padding-block-end": 0
+        "padding-block-start": 30,
+        "padding-block-end": 25
       }
     },
     "product_list_UGBWfV": {
@@ -587,6 +591,7 @@
           ]
         }
       },
+      "disabled": true,
       "name": "Featured collection",
       "settings": {
         "collection": "gifting",
@@ -606,6 +611,217 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 35,
         "padding-block-end": 50
+      }
+    },
+    "hero_qy8GhL": {
+      "type": "hero",
+      "blocks": {
+        "group_hNbTDJ": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 18,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_LdCbwe": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 6,
+                "width": "custom",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_hb8aJQ": {
+                  "type": "text",
+                  "name": "t:names.heading",
+                  "settings": {
+                    "text": "<h2><em>Introducing</em></h2>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h6",
+                    "font": "var(--font-accent--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_XtBD3k": {
+                  "type": "text",
+                  "name": "t:names.heading",
+                  "settings": {
+                    "text": "<h1><a href=\"/collections/gifting\" title=\"Gifting\"><strong>Love Boxes</strong></a></h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h2",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_hb8aJQ",
+                "text_XtBD3k"
+              ]
+            },
+            "text_hY66nD": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>Personalized Hampers, <a href=\"/collections/nikkah-certificate\" title=\"Nikkah Certificate\">Nikkah Certificates</a>, <a href=\"/collections/frames\" title=\"Frames\">Frames</a> & <a href=\"/collections/gifting\" title=\"Gifting\">Gift Boxes</a> Curated with Love, Delivered Across Pakistan</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_LdCbwe",
+            "text_hY66nD"
+          ]
+        }
+      },
+      "block_order": [
+        "group_hNbTDJ"
+      ],
+      "name": "t:names.hero_bottom_aligned",
+      "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/he-love-language-personalized-nikah-nama-gift-box-pakistan-lahore_1.webp",
+        "media_type_2": "video",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": true,
+        "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/banner-mobile_1.webp",
+        "media_type_2_mobile": "image",
+        "link": "shopify://collections/gifting",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "full-screen",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-5",
+        "toggle_overlay": true,
+        "overlay_color": "#0000006e",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "blurred_reflection": false,
+        "reflection_opacity": 37,
+        "padding-block-start": 40,
+        "padding-block-end": 40
       }
     },
     "marquee_9AMajF": {
@@ -640,6 +856,7 @@
       "block_order": [
         "text_RGxHtE"
       ],
+      "disabled": true,
       "name": "t:names.marquee_section",
       "settings": {
         "movement_direction": "normal",
@@ -1019,6 +1236,7 @@
     "hero_dLF7HL",
     "collection_list_FFV7jq",
     "product_list_UGBWfV",
+    "hero_qy8GhL",
     "marquee_9AMajF",
     "slideshow_zjrzGK",
     "featured_blog_posts_6fn8kG"
