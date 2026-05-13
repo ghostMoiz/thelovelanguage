@@ -44,7 +44,7 @@
     {% assign section_collections = section_collections | split: ',' %}
   {% endif %}
 
-  {% capture list_items %}
+   {% capture list_items %}
     {% for collection in section_collections limit: max_items %}
       <div class="resource-list__item">
         {% content_for 'block', type: '_collection-card', id: 'static-collection-card', closest.collection: collection %}
@@ -53,7 +53,8 @@
         <!--@list/split-->
       {% endunless %}
     {% endfor %}
-  {% endcapture %}
+  {% endcapture %} 
+
 
   {% liquid
     # Create an array from the list items to be used for different layout types
@@ -111,10 +112,58 @@
     "groups": ["header", "footer"]
   },
   "settings": [
-    {
+{
       "type": "collection_list",
       "id": "collection_list",
       "label": "t:settings.collection_list"
+    },
+    {
+      "type": "header",
+      "content": "Custom Collection Titles"
+    },
+    {
+      "type": "paragraph",
+      "content": "Override display title for each collection. Leave blank to use the collection name."
+    },
+    {
+      "type": "text",
+      "id": "custom_title_1",
+      "label": "Collection 1 title"
+    },
+    {
+      "type": "text",
+      "id": "custom_title_2",
+      "label": "Collection 2 title"
+    },
+    {
+      "type": "text",
+      "id": "custom_title_3",
+      "label": "Collection 3 title"
+    },
+    {
+      "type": "text",
+      "id": "custom_title_4",
+      "label": "Collection 4 title"
+    },
+    {
+      "type": "text",
+      "id": "custom_title_5",
+      "label": "Collection 5 title"
+    },
+    {
+      "type": "text",
+      "id": "custom_title_6",
+      "label": "Collection 6 title"
+    },
+    {
+      "type": "text",
+      "id": "custom_title_7",
+      "label": "Collection 7 title"
+    },
+    {
+      "type": "text",
+      "id": "custom_title_8",
+      "label": "Collection 8 title"
     },
     {
       "type": "header",
