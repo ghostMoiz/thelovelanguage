@@ -68,6 +68,11 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "judge_me_reviews_preview_badge_8kkBPm": {
+              "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+              "disabled": true,
+              "settings": {}
+            },
             "group": {
               "type": "group",
               "name": "Header",
@@ -308,6 +313,34 @@
               },
               "blocks": {}
             },
+            "product_custom_property_VyRPcj": {
+              "type": "product-custom-property",
+              "name": "t:names.product_custom_property",
+              "settings": {
+                "property_heading": "",
+                "property_description": "",
+                "property_key": "Special instructions",
+                "input_type": "text",
+                "max_length": 100,
+                "checkbox_label": "Include gift wrapping",
+                "required": false,
+                "placeholder": "Enter your special instructions",
+                "placeholder_textarea": "Enter your special instructions",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "custom_liquid_CRqVLd": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "{% assign in_gifting = false %}\n{% for collection in product.collections %}\n  {% if collection.handle == 'gifting' %}\n    {% assign in_gifting = true %}\n  {% endif %}\n{% endfor %}\n\n{% if in_gifting %}\n\n  <div class=\"gift-box-section\" style=\"margin: 0px 0; padding: 16px 20px; border: 1px solid #e8e8e8; border-radius: 10px; display: flex; align-items: flex-start; gap: 14px; background: #fff8f6;\">\n    \n    <div style=\"font-size: 28px; flex-shrink: 0;\">🎁</div>\n    \n    <div>\n      <p style=\"margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #222;\">Want to customize gift box?</p>\n      <p style=\"margin: 0 0 12px; font-size: 13px; color: #666; line-height: 1.5;\">\n        Contact us to personalize your gift box with a custom message, wrapping, or special packaging.\n      </p>\n\n      {% assign whatsapp_message = \"Hi! I'd like to customize the gift box : \" | append: product.title | append: \".\" | url_encode %}\n\n      <a href=\"https://wa.me/923394089006?text={{ whatsapp_message }}\" \n         target=\"_blank\"\n         style=\"display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #25D366; color: #fff; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none;\">Chat on WhatsApp &nbsp;+92 339 408 9006\n      </a>\n    </div>\n\n  </div>\n\n{% endif %}"
+              },
+              "blocks": {}
+            },
             "accordion_wjbT7A": {
               "type": "accordion",
               "name": "t:names.accordion",
@@ -330,8 +363,8 @@
                 "accordion_row_arq6YL": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "<b>PRODUCT DESCRIPTION</b>",
-                    "open_by_default": true,
+                    "heading": "PRODUCT DESCRIPTION",
+                    "open_by_default": false,
                     "icon": "none",
                     "width": 20
                   },
@@ -369,7 +402,7 @@
                 "accordion_row_3Qpm6i": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "<b>SHIPPING & DELIVERY</b>",
+                    "heading": "SHIPPING & DELIVERY",
                     "open_by_default": false,
                     "icon": "none",
                     "width": 20
@@ -452,23 +485,27 @@
                 "accordion_row_Cca4hH"
               ]
             },
-            "custom_liquid_CRqVLd": {
-              "type": "custom-liquid",
-              "name": "t:names.custom_liquid",
+            "judge_me_reviews_review_widget_3Qxa7W": {
+              "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
               "settings": {
-                "custom_liquid": "{% assign in_gifting = false %}\n{% for collection in product.collections %}\n  {% if collection.handle == 'gifting' %}\n    {% assign in_gifting = true %}\n  {% endif %}\n{% endfor %}\n\n{% if in_gifting %}\n\n  <div class=\"gift-box-section\" style=\"margin: 0px 0; padding: 16px 20px; border: 1px solid #e8e8e8; border-radius: 10px; display: flex; align-items: flex-start; gap: 14px; background: #fff8f6;\">\n    \n    <div style=\"font-size: 28px; flex-shrink: 0;\">🎁</div>\n    \n    <div>\n      <p style=\"margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #222;\">Want to customize gift box?</p>\n      <p style=\"margin: 0 0 12px; font-size: 13px; color: #666; line-height: 1.5;\">\n        Contact us to personalize your gift box with a custom message, wrapping, or special packaging.\n      </p>\n\n      {% assign whatsapp_message = \"Hi! I'd like to customize the gift box : \" | append: product.title | append: \".\" | url_encode %}\n\n      <a href=\"https://wa.me/923394089006?text={{ whatsapp_message }}\" \n         target=\"_blank\"\n         style=\"display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #25D366; color: #fff; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none;\">Chat on WhatsApp &nbsp;+92 339 408 9006\n      </a>\n    </div>\n\n  </div>\n\n{% endif %}"
-              },
-              "blocks": {}
+                "review_data": "sample_data",
+                "max_width": 1200,
+                "show_shop_reviews": false,
+                "empty_state": "empty_widget"
+              }
             }
           },
           "block_order": [
+            "judge_me_reviews_preview_badge_8kkBPm",
             "group",
             "variant_picker",
             "buy_buttons",
             "divider",
             "text",
+            "product_custom_property_VyRPcj",
+            "custom_liquid_CRqVLd",
             "accordion_wjbT7A",
-            "custom_liquid_CRqVLd"
+            "judge_me_reviews_review_widget_3Qxa7W"
           ]
         }
       },

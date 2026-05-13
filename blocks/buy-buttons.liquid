@@ -61,8 +61,14 @@
     {% render 'wedding-details', show_heading: true %}
   {% endif %}
 
-  {% if product.tags contains 'Frame' %}
+  {% comment %} {% if product.tags contains 'Frame' %}
 {% assign max_images = product.metafields.custom.no_of_pictures.value | plus: 0 %}
+  {{ 'frame-details.css' | asset_url | stylesheet_tag }}
+  {% render 'frame-details', max_images: max_images %}
+{% endif %} {% endcomment %}
+
+{% if product.metafields.custom.no_of_pictures.value != blank %}
+  {% assign max_images = product.metafields.custom.no_of_pictures.value | plus: 0 %}
   {{ 'frame-details.css' | asset_url | stylesheet_tag }}
   {% render 'frame-details', max_images: max_images %}
 {% endif %}

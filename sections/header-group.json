@@ -11,6 +11,68 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
+    "header_announcements_F8zHLD": {
+      "type": "header-announcements",
+      "blocks": {
+        "announcement_YQePaD": {
+          "type": "_announcement",
+          "settings": {
+            "text": "🎁 Mother's Day Sale — Up to 30% OFF | 24 Hour Delivery in Lahore!",
+            "link": "shopify://collections/mothers-day-gifts-pakistan",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "announcement_cXbtBW": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Up to 30% OFF",
+            "link": "shopify://collections/mothers-day-gifts-pakistan",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "announcement_NBtctX": {
+          "type": "_announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Mother's Day Sale",
+            "link": "shopify://collections/mothers-day-gifts-pakistan",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "announcement_YQePaD",
+        "announcement_cXbtBW",
+        "announcement_NBtctX"
+      ],
+      "disabled": true,
+      "name": "t:names.announcement_bar",
+      "settings": {
+        "speed": 2,
+        "section_width": "page-width",
+        "color_scheme": "",
+        "divider_width": 0,
+        "padding-block-start": 10,
+        "padding-block-end": 10
+      }
+    },
     "header_section": {
       "type": "header",
       "blocks": {
@@ -28,7 +90,7 @@
           "type": "_header-menu",
           "static": true,
           "settings": {
-            "menu": "main-menu-2",
+            "menu": "main-menu-2-v3",
             "color_scheme": "",
             "type_font_primary_size": "1rem",
             "menu_font_style": "regular",
@@ -39,8 +101,8 @@
             "featured_collections_aspect_ratio": "adapt",
             "image_border_radius": 0,
             "navigation_bar": false,
-            "color_scheme_navigation_bar": "",
-            "drawer_accordion": true,
+            "color_scheme_navigation_bar": "scheme-6",
+            "drawer_accordion": false,
             "drawer_accordion_expand_first": false,
             "drawer_dividers": false
           },
@@ -85,6 +147,7 @@
     }
   },
   "order": [
+    "header_announcements_F8zHLD",
     "header_section"
   ]
 }
