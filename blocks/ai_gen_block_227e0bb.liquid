@@ -1,0 +1,836 @@
+{% doc %}
+  @prompt
+    Carousel section showing customer WhatsApp review screenshots with attached products.
+    6 reviews per row on desktop, consistent product placement at bottom.
+    my schreenshots are not consistent and parts of my screenshot shouln't be cropper.
+    If the image is small it should be aligned at top and product should be consistely at the bottom
+    that must be responsive for mobile view as well
+    
+    The review card should be always consistent width and height. The card is only visible if it has any image of product.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-whatsapp-reviews-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    padding: {{ block.settings.section_padding }}px 0;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-whatsapp-reviews-container-{{ ai_gen_id }} {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-whatsapp-reviews-header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .ai-whatsapp-reviews-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.title_color }};
+    margin: 0 0 10px;
+  }
+
+  .ai-whatsapp-reviews-subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subtitle_size }}px;
+    color: {{ block.settings.subtitle_color }};
+    margin: 0;
+  }
+
+  .ai-whatsapp-reviews-carousel-{{ ai_gen_id }} {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-whatsapp-reviews-track-{{ ai_gen_id }} {
+    display: flex;
+    gap: {{ block.settings.card_gap }}px;
+    transition: transform 0.5s ease;
+  }
+
+  .ai-whatsapp-reviews-card-{{ ai_gen_id }} {
+    flex: 0 0 calc((100% - ({{ block.settings.desktop_columns | minus: 1 }} * {{ block.settings.card_gap }}px)) / {{ block.settings.desktop_columns }});
+    background-color: {{ block.settings.card_background }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: {{ block.settings.card_height }}px;
+  }
+
+  .ai-whatsapp-reviews-screenshot-wrapper-{{ ai_gen_id }} {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+    padding: {{ block.settings.screenshot_padding }}px;
+    background-color: {{ block.settings.screenshot_bg }};
+  }
+
+  .ai-whatsapp-reviews-screenshot-{{ ai_gen_id }} {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .ai-whatsapp-reviews-product-section-{{ ai_gen_id }} {
+    padding: {{ block.settings.product_padding }}px;
+    border-top: 1px solid {{ block.settings.card_border_color }};
+    background-color: {{ block.settings.product_bg }};
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: {{ block.settings.product_section_height }}px;
+  }
+
+  .ai-whatsapp-reviews-product-image-{{ ai_gen_id }} {
+    width: {{ block.settings.product_image_size }}px;
+    height: {{ block.settings.product_image_size }}px;
+    flex-shrink: 0;
+    border-radius: {{ block.settings.product_image_radius }}px;
+    overflow: hidden;
+  }
+
+  .ai-whatsapp-reviews-product-image-{{ ai_gen_id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-whatsapp-reviews-product-info-{{ ai_gen_id }} {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ai-whatsapp-reviews-product-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.product_title_size }}px;
+    color: {{ block.settings.product_title_color }};
+    margin: 0 0 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ai-whatsapp-reviews-product-price-{{ ai_gen_id }} {
+    font-size: {{ block.settings.product_price_size }}px;
+    color: {{ block.settings.product_price_color }};
+    font-weight: 600;
+  }
+
+  .ai-whatsapp-reviews-controls-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .ai-whatsapp-reviews-control-btn-{{ ai_gen_id }} {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: {{ block.settings.control_bg }};
+    color: {{ block.settings.control_color }};
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .ai-whatsapp-reviews-control-btn-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.control_hover_bg }};
+    color: {{ block.settings.control_hover_color }};
+  }
+
+  .ai-whatsapp-reviews-control-btn-{{ ai_gen_id }}:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .ai-whatsapp-reviews-control-btn-{{ ai_gen_id }} svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-whatsapp-reviews-card-{{ ai_gen_id }} {
+      flex: 0 0 calc((100% - ({{ block.settings.tablet_columns | minus: 1 }} * {{ block.settings.card_gap }}px)) / {{ block.settings.tablet_columns }});
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-whatsapp-reviews-card-{{ ai_gen_id }} {
+      flex: 0 0 calc((100% - (1 * {{ block.settings.card_gap }}px)) / 2);
+    }
+
+    .ai-whatsapp-reviews-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.title_size | times: 0.7 }}px;
+    }
+
+    .ai-whatsapp-reviews-subtitle-{{ ai_gen_id }} {
+      font-size: {{ block.settings.subtitle_size | times: 0.8 }}px;
+    }
+  }
+{% endstyle %}
+
+<whatsapp-reviews-carousel-{{ ai_gen_id }} class="ai-whatsapp-reviews-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-whatsapp-reviews-container-{{ ai_gen_id }}">
+    {% if block.settings.title != blank or block.settings.subtitle != blank %}
+      <div class="ai-whatsapp-reviews-header-{{ ai_gen_id }}">
+        {% if block.settings.title != blank %}
+          <h2 class="ai-whatsapp-reviews-title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+        {% endif %}
+        {% if block.settings.subtitle != blank %}
+          <p class="ai-whatsapp-reviews-subtitle-{{ ai_gen_id }}">{{ block.settings.subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="ai-whatsapp-reviews-carousel-{{ ai_gen_id }}">
+      <div class="ai-whatsapp-reviews-track-{{ ai_gen_id }}">
+        {% for i in (1..12) %}
+          {% liquid
+            assign screenshot_key = 'screenshot_' | append: i
+            assign product_key = 'product_' | append: i
+            assign screenshot = block.settings[screenshot_key]
+            assign product = block.settings[product_key]
+          %}
+
+          {% if screenshot != blank and product != blank %}
+            <div class="ai-whatsapp-reviews-card-{{ ai_gen_id }}">
+              <div class="ai-whatsapp-reviews-screenshot-wrapper-{{ ai_gen_id }}">
+                <img
+                  src="{{ screenshot | image_url: width: 800 }}"
+                  alt="WhatsApp review screenshot {{ i }}"
+                  class="ai-whatsapp-reviews-screenshot-{{ ai_gen_id }}"
+                  loading="lazy"
+                  width="{{ screenshot.width }}"
+                  height="{{ screenshot.height }}"
+                >
+              </div>
+              <div class="ai-whatsapp-reviews-product-section-{{ ai_gen_id }}">
+                <div class="ai-whatsapp-reviews-product-image-{{ ai_gen_id }}">
+                  {% if product.featured_image %}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 200 }}"
+                      alt="{{ product.featured_image.alt | escape }}"
+                      loading="lazy"
+                      width="200"
+                      height="200"
+                    >
+                  {% endif %}
+                </div>
+                <div class="ai-whatsapp-reviews-product-info-{{ ai_gen_id }}">
+                  <h3 class="ai-whatsapp-reviews-product-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+                  <div class="ai-whatsapp-reviews-product-price-{{ ai_gen_id }}">{{ product.price | money }}</div>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="ai-whatsapp-reviews-controls-{{ ai_gen_id }}">
+      <button
+        class="ai-whatsapp-reviews-control-btn-{{ ai_gen_id }} ai-whatsapp-reviews-prev-{{ ai_gen_id }}"
+        aria-label="Previous reviews"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button
+        class="ai-whatsapp-reviews-control-btn-{{ ai_gen_id }} ai-whatsapp-reviews-next-{{ ai_gen_id }}"
+        aria-label="Next reviews"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</whatsapp-reviews-carousel-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class WhatsAppReviewsCarousel{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.currentIndex = 0;
+        this.autoplayInterval = null;
+      }
+
+      connectedCallback() {
+        this.track = this.querySelector('.ai-whatsapp-reviews-track-{{ ai_gen_id }}');
+        this.cards = this.querySelectorAll('.ai-whatsapp-reviews-card-{{ ai_gen_id }}');
+        this.prevBtn = this.querySelector('.ai-whatsapp-reviews-prev-{{ ai_gen_id }}');
+        this.nextBtn = this.querySelector('.ai-whatsapp-reviews-next-{{ ai_gen_id }}');
+
+        if (this.cards.length === 0) return;
+
+        this.setupEventListeners();
+        this.updateCarousel();
+
+        if ({{ block.settings.autoplay }}) {
+          this.startAutoplay();
+        }
+      }
+
+      setupEventListeners() {
+        this.prevBtn.addEventListener('click', () => this.prev());
+        this.nextBtn.addEventListener('click', () => this.next());
+
+        this.addEventListener('mouseenter', () => this.stopAutoplay());
+        this.addEventListener('mouseleave', () => {
+          if ({{ block.settings.autoplay }}) {
+            this.startAutoplay();
+          }
+        });
+      }
+
+      getVisibleCards() {
+        const width = window.innerWidth;
+        if (width <= 749) return 2;
+        if (width <= 989) return {{ block.settings.tablet_columns }};
+        return {{ block.settings.desktop_columns }};
+      }
+
+      prev() {
+        const visibleCards = this.getVisibleCards();
+        this.currentIndex = Math.max(0, this.currentIndex - visibleCards);
+        this.updateCarousel();
+      }
+
+      next() {
+        const visibleCards = this.getVisibleCards();
+        const maxIndex = Math.max(0, this.cards.length - visibleCards);
+        this.currentIndex = Math.min(maxIndex, this.currentIndex + visibleCards);
+        this.updateCarousel();
+      }
+
+      updateCarousel() {
+        const visibleCards = this.getVisibleCards();
+        const cardWidth = this.cards[0].offsetWidth;
+        const gap = {{ block.settings.card_gap }};
+        const offset = this.currentIndex * (cardWidth + gap);
+
+        this.track.style.transform = `translateX(-${offset}px)`;
+
+        const maxIndex = Math.max(0, this.cards.length - visibleCards);
+        this.prevBtn.disabled = this.currentIndex === 0;
+        this.nextBtn.disabled = this.currentIndex >= maxIndex;
+      }
+
+      startAutoplay() {
+        this.stopAutoplay();
+        this.autoplayInterval = setInterval(() => {
+          const visibleCards = this.getVisibleCards();
+          const maxIndex = Math.max(0, this.cards.length - visibleCards);
+          
+          if (this.currentIndex >= maxIndex) {
+            this.currentIndex = 0;
+          } else {
+            this.currentIndex += visibleCards;
+          }
+          
+          this.updateCarousel();
+        }, {{ block.settings.autoplay_speed }} * 1000);
+      }
+
+      stopAutoplay() {
+        if (this.autoplayInterval) {
+          clearInterval(this.autoplayInterval);
+          this.autoplayInterval = null;
+        }
+      }
+
+      disconnectedCallback() {
+        this.stopAutoplay();
+      }
+    }
+
+    customElements.define('whatsapp-reviews-carousel-{{ ai_gen_id }}', WhatsAppReviewsCarousel{{ ai_gen_id }});
+
+    window.addEventListener('resize', () => {
+      const carousel = document.querySelector('whatsapp-reviews-carousel-{{ ai_gen_id }}');
+      if (carousel) {
+        carousel.updateCarousel();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "WhatsApp reviews carousel",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section header"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Customer Reviews"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "See what our customers are saying"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "label": "Desktop columns",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "tablet_columns",
+      "label": "Tablet columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Gap between cards",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section padding",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Card height",
+      "min": 300,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 500
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "header",
+      "content": "Screenshot area"
+    },
+    {
+      "type": "range",
+      "id": "screenshot_padding",
+      "label": "Screenshot padding",
+      "min": 0,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "color",
+      "id": "screenshot_bg",
+      "label": "Screenshot background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "header",
+      "content": "Product section"
+    },
+    {
+      "type": "range",
+      "id": "product_section_height",
+      "label": "Product section height",
+      "min": 80,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "product_padding",
+      "label": "Product padding",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "product_bg",
+      "label": "Product background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "product_image_size",
+      "label": "Product image size",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "product_image_radius",
+      "label": "Product image radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "product_title_size",
+      "label": "Product title size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "product_title_color",
+      "label": "Product title color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "product_price_size",
+      "label": "Product price size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "product_price_color",
+      "label": "Product price color",
+      "default": "#c15045"
+    },
+    {
+      "type": "header",
+      "content": "Controls"
+    },
+    {
+      "type": "color",
+      "id": "control_bg",
+      "label": "Control background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "control_color",
+      "label": "Control color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "control_hover_bg",
+      "label": "Control hover background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "control_hover_color",
+      "label": "Control hover color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Carousel settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Review 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_1",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_2",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_3",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_4",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_5",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_5",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_6",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_6",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_7",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_7",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_8",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_8",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_9",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_9",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_10",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_10",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_11",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_11",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Review 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot_12",
+      "label": "Screenshot"
+    },
+    {
+      "type": "product",
+      "id": "product_12",
+      "label": "Product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "WhatsApp reviews carousel"
+    }
+  ]
+}
+{% endschema %}

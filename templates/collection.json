@@ -320,7 +320,7 @@
         "enable_infinite_scroll": true,
         "products_per_page": 24,
         "product_grid_width": "centered",
-        "full_width_on_mobile": true,
+        "full_width_on_mobile": false,
         "columns_gap_horizontal": 16,
         "columns_gap_vertical": 16,
         "padding-inline-start": 0,
@@ -381,8 +381,8 @@
       "name": "t:names.collection_links_text",
       "settings": {
         "collection_list": [
+          "polaroid-prints-pakistan",
           "gifting",
-          "nikkah-certificate",
           "frames",
           "tote-bags"
         ],

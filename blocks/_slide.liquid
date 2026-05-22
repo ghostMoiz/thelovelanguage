@@ -1,5 +1,4 @@
 
-
 {% assign block_settings = block.settings %}
 {%- assign block_index = section.blocks | find_index: 'id', block.id -%}
 {%- assign section_index = section.index -%}
@@ -58,11 +57,26 @@
       -%}
 
       {%- if block_settings.media_type_1 == 'image' -%}
-        {{
-          block_settings.image_1
-          | image_url: width: 3840
-          | image_tag: height: height, sizes: sizes, widths: widths, class: 'slide__image', loading: loading, fetchpriority: fetchpriority
-        }}
+        {%- if block_settings.image_1_mobile != blank -%}
+          <picture>
+            <source
+              media="(max-width: 749px)"
+              srcset="{{ block_settings.image_1_mobile | image_url: width: 750 }} 750w, {{ block_settings.image_1_mobile | image_url: width: 1100 }} 1100w"
+              sizes="{{ media_width_mobile }}"
+            >
+            {{
+              block_settings.image_1
+              | image_url: width: 3840
+              | image_tag: height: height, sizes: sizes, widths: widths, class: 'slide__image', loading: loading, fetchpriority: fetchpriority
+            }}
+          </picture>
+        {%- else -%}
+          {{
+            block_settings.image_1
+            | image_url: width: 3840
+            | image_tag: height: height, sizes: sizes, widths: widths, class: 'slide__image', loading: loading, fetchpriority: fetchpriority
+          }}
+        {%- endif -%}
       {%- else -%}
         {%- if block_settings.video_1.preview_image -%}
 
@@ -182,6 +196,21 @@
   slideshow-slide .slide__image-container--rounded {
     border-radius: var(--corner-radius, 0);
   }
+
+  /* Ensure picture element fills the container like a regular img would */
+  .slide__image-container > picture {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide__image-container > picture > .slide__image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -241,6 +270,12 @@
       "type": "image_picker",
       "id": "image_1",
       "label": "t:settings.image",
+      "visible_if": "{{ block.settings.media_type_1 == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1_mobile",
+      "label": "image_mobile",
       "visible_if": "{{ block.settings.media_type_1 == 'image' }}"
     },
     {

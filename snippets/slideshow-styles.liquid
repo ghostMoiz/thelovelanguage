@@ -49,6 +49,7 @@
     gap: var(--slideshow-gap, 0);
     cursor: var(--cursor);
     min-height: var(--slide-min-height);
+    /* min-height: 70vh; */
     align-items: var(--slideshow-align-items, normal);
 
     @media (prefers-reduced-motion) {
@@ -70,6 +71,7 @@
 
     @media screen and (min-width: 750px) {
       min-height: var(--slide-min-height-desktop);
+      /* min-height: calc(100vh - var(--header-height, 0px)); */
     }
   }
 

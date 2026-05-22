@@ -27,7 +27,7 @@
             "thumbnail_width": 48,
             "thumbnail_radius": 0,
             "aspect_ratio": "1/1.25",
-            "constrain_to_viewport": true,
+            "constrain_to_viewport": false,
             "media_fit": "contain",
             "media_radius": 0,
             "extend_media": true,
@@ -36,8 +36,8 @@
             "hide_variants": false,
             "padding-block-start": 0,
             "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-start": 15,
+            "padding-inline-end": 15
           },
           "blocks": {}
         },
