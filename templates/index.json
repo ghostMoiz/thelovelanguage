@@ -17,7 +17,7 @@
           "settings": {
             "media_type_1": "image",
             "image_1": "shopify://shop_images/6_f6617298-19bb-41e9-8b42-74dad16691e5.jpg",
-            "image_1_mobile": "shopify://shop_images/5_389d8e7f-2ae0-42e1-91ca-24bbb20136d7.jpg",
+            "image_1_mobile": "shopify://shop_images/5_389d8e7f-2ae0-42e1-91ca-24bbb20136d7.webp",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -118,7 +118,7 @@
           "settings": {
             "media_type_1": "image",
             "image_1": "shopify://shop_images/5_a79910f8-5cd4-4ec0-b318-56c29f09431f.jpg",
-            "image_1_mobile": "shopify://shop_images/4_f206bbe0-cb3b-4316-877c-9dcfede6e054.jpg",
+            "image_1_mobile": "shopify://shop_images/4_f206bbe0-cb3b-4316-877c-9dcfede6e054.webp",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -220,7 +220,7 @@
           "settings": {
             "media_type_1": "image",
             "image_1": "shopify://shop_images/3_e056c8cd-113b-4039-873c-499d1e84490e.jpg",
-            "image_1_mobile": "shopify://shop_images/2.jpg",
+            "image_1_mobile": "shopify://shop_images/2_1.webp",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -322,7 +322,7 @@
           "settings": {
             "media_type_1": "image",
             "image_1": "shopify://shop_images/4_63d14b0c-ca82-4762-861f-67e8076c4753.jpg",
-            "image_1_mobile": "shopify://shop_images/3_c83f3da6-4c78-4dd3-b4c6-a2b1c18c60c4.jpg",
+            "image_1_mobile": "shopify://shop_images/3_c83f3da6-4c78-4dd3-b4c6-a2b1c18c60c4.webp",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -424,7 +424,7 @@
           "settings": {
             "media_type_1": "image",
             "image_1": "shopify://shop_images/7.jpg",
-            "image_1_mobile": "shopify://shop_images/6_2b138050-d399-44e6-bb03-87cd01ba774e.jpg",
+            "image_1_mobile": "shopify://shop_images/6_2b138050-d399-44e6-bb03-87cd01ba774e.webp",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -911,7 +911,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }} </h3>",
+                "text": "<h3>Father's day gifts</h3>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1145,7 +1145,7 @@
       },
       "name": "Featured collection",
       "settings": {
-        "collection": "eiddi-cards-pakistan",
+        "collection": "fathers-day-photo-frame-gifts-personalised-frames-in-pakistan",
         "layout_type": "carousel",
         "carousel_on_mobile": true,
         "max_products": 16,

@@ -48,7 +48,7 @@
     "card_hover_effect": "subtle-zoom",
     "badge_position": "top-right",
     "badge_corner_radius": 2,
-    "badge_sale_color_scheme": "scheme-5",
+    "badge_sale_color_scheme": "scheme-80156278-e861-46fc-be31-188f654de956",
     "badge_sold_out_color_scheme": "scheme-3",
     "badge_font_family": "accent",
     "badge_text_transform": "uppercase",
@@ -361,6 +361,45 @@
           "selected_variant_hover_text_color": "#ffffff",
           "selected_variant_hover_border_color": "#1a1a1a"
         }
+      },
+      "scheme-80156278-e861-46fc-be31-188f654de956": {
+        "settings": {
+          "background": "#f11010",
+          "foreground_heading": "#ffffff",
+          "foreground": "#ffffff",
+          "primary": "#c15045",
+          "primary_hover": "#000000",
+          "border": "#00000030",
+          "shadow": "#000000",
+          "primary_button_background": "#000000",
+          "primary_button_text": "#ffffff",
+          "primary_button_border": "#000000",
+          "primary_button_hover_background": "#000000",
+          "primary_button_hover_text": "#ffffff",
+          "primary_button_hover_border": "#000000",
+          "secondary_button_background": "#ffffff",
+          "secondary_button_text": "#000000",
+          "secondary_button_border": "#000000",
+          "secondary_button_hover_background": "#dedede",
+          "secondary_button_hover_text": "#000000",
+          "secondary_button_hover_border": "#000000",
+          "input_background": "#0000000d",
+          "input_text_color": "#000000",
+          "input_border_color": "rgba(0,0,0,0)",
+          "input_hover_background": "#e6e6e6",
+          "variant_background_color": "#ffffff",
+          "variant_text_color": "#000000",
+          "variant_border_color": "#e6e6e6",
+          "variant_hover_background_color": "#ffffff",
+          "variant_hover_text_color": "#000000",
+          "variant_hover_border_color": "#d2d2d2",
+          "selected_variant_background_color": "#000000",
+          "selected_variant_text_color": "#ffffff",
+          "selected_variant_border_color": "#000000",
+          "selected_variant_hover_background_color": "#232323",
+          "selected_variant_hover_text_color": "#ffffff",
+          "selected_variant_hover_border_color": "#232323"
+        }
       }
     }
   },
@@ -646,7 +685,8 @@
   "platform_customizations": {
     "custom_css": [
       ".product-information__grid {overflow-x: hidden;}",
-      "@media screen and (min-width: 750px) {.media-gallery--two-column .media-gallery__grid {/* margin-top: 62px !important; */ }}"
+      "@media screen and (min-width: 750px) {.media-gallery--two-column .media-gallery__grid {/* margin-top: 62px !important; */ }}",
+      ".compare-at-price {color: #880000;}"
     ]
   }
 }
