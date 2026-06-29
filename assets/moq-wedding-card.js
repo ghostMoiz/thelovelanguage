@@ -50,7 +50,7 @@
           // Check cache first
           if (productMinCache[handle] !== undefined) {
             const min = productMinCache[handle];
-            if (min > 1 && body.quantity !== undefined && body.quantity < min) {
+            if (min > 1 && body.quantity !== undefined && body.quantity > 0 && body.quantity < min) {
               body.quantity = min;
               init = { ...init, body: JSON.stringify(body) };
             }
@@ -59,7 +59,7 @@
 
           return getMinForHandle(handle).then((min) => {
             productMinCache[handle] = min;
-            if (min > 1 && body.quantity !== undefined && body.quantity < min) {
+            if (min > 1 && body.quantity !== undefined && body.quantity > 0 && body.quantity < min) {
               body.quantity = min;
               init = { ...init, body: JSON.stringify(body) };
             }
@@ -100,7 +100,7 @@
             if (!item) return originalSend.apply(xhr, [body]);
 
             return getMinForHandle(item.handle).then((min) => {
-              if (min > 1 && data.quantity !== undefined && data.quantity < min) {
+              if (min > 1 && data.quantity !== undefined && data.quantity > 0 && data.quantity < min) {
                 data.quantity = min;
               }
               return originalSend.apply(xhr, [JSON.stringify(data)]);
