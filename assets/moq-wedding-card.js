@@ -2,10 +2,27 @@
   const rules = window.__moq_rules || [];
   if (rules.length === 0) return;
 
-  // ─── CACHE: product handle → min qty ────────────────────────
   const productMinCache = {};
+  let deletingItem = false;
 
+  // ─── MARK DELETE INTENT ─────────────────────────────────────
+  // Watch for clicks on trash/remove buttons in cart drawer
+  document.addEventListener('click', (e) => {
+    const isDeleteBtn = e.target.closest(
+      '[data-cart-remove], .cart-remove-button, button[aria-label*="Remove"], button[aria-label*="remove"], button[aria-label*="Delete"], button[aria-label*="delete"], .cart-item__remove, [href*="/cart/change"][data-quantity="0"]'
+    );
+    if (isDeleteBtn) {
+      deletingItem = true;
+      // Reset after a short delay (enough for the fetch to fire)
+      setTimeout(() => { deletingItem = false; }, 500);
+    }
+  }, true);
+
+  // ─── CACHE HELPER ───────────────────────────────────────────
   function getMinForHandle(handle) {
+    if (productMinCache[handle] !== undefined) {
+      return Promise.resolve(productMinCache[handle]);
+    }
     return fetch(`/products/${handle}.js`)
       .then((r) => r.json())
       .then((product) => {
@@ -13,53 +30,43 @@
           t.toLowerCase().replace(/\s+/g, '-')
         );
         const match = rules.find((rule) => tags.includes(rule.handle));
-        return match ? match.min : 1;
+        const min = match ? match.min : 1;
+        productMinCache[handle] = min;
+        return min;
       })
       .catch(() => 1);
   }
 
-  // ─── INTERCEPT fetch() calls to /cart/change ────────────────
+  function getItemFromCart(cart, body) {
+    if (body.id) return cart.items.find((i) => i.key === body.id || i.variant_id == body.id);
+    if (body.line) return cart.items[body.line - 1];
+    return null;
+  }
+
+  // ─── INTERCEPT fetch() ───────────────────────────────────────
   const originalFetch = window.fetch;
   window.fetch = function (input, init) {
     const url = typeof input === 'string' ? input : input?.url;
 
     if (url && (url.includes('/cart/change') || url.includes('/cart/update'))) {
       let body;
-      try {
-        body = JSON.parse(init?.body);
-      } catch (e) {
+      try { body = JSON.parse(init?.body); } catch (e) {
         return originalFetch.apply(this, arguments);
       }
 
-      // Get current cart to find product handle from line key
+      // Always allow deletes (quantity 0) through
+      if (body.quantity === 0 || deletingItem) {
+        return originalFetch.apply(this, [input, init]);
+      }
+
       return originalFetch('/cart.js')
         .then((r) => r.json())
         .then((cart) => {
-          let item = null;
-
-          if (body.id) {
-            item = cart.items.find((i) => i.key === body.id || i.variant_id == body.id);
-          } else if (body.line) {
-            item = cart.items[body.line - 1];
-          }
-
+          const item = getItemFromCart(cart, body);
           if (!item) return originalFetch.apply(this, [input, init]);
 
-          const handle = item.handle;
-
-          // Check cache first
-          if (productMinCache[handle] !== undefined) {
-            const min = productMinCache[handle];
-            if (min > 1 && body.quantity !== undefined && body.quantity > 0 && body.quantity < min) {
-              body.quantity = min;
-              init = { ...init, body: JSON.stringify(body) };
-            }
-            return originalFetch.apply(this, [input, init]);
-          }
-
-          return getMinForHandle(handle).then((min) => {
-            productMinCache[handle] = min;
-            if (min > 1 && body.quantity !== undefined && body.quantity > 0 && body.quantity < min) {
+          return getMinForHandle(item.handle).then((min) => {
+            if (min > 1 && body.quantity !== undefined && body.quantity < min) {
               body.quantity = min;
               init = { ...init, body: JSON.stringify(body) };
             }
@@ -72,7 +79,7 @@
     return originalFetch.apply(this, arguments);
   };
 
-  // ─── ALSO INTERCEPT XMLHttpRequest (fallback) ───────────────
+  // ─── INTERCEPT XMLHttpRequest ────────────────────────────────
   const originalOpen = XMLHttpRequest.prototype.open;
   const originalSend = XMLHttpRequest.prototype.send;
 
@@ -88,19 +95,19 @@
         const data = JSON.parse(body);
         const xhr = this;
 
+        // Always allow deletes through
+        if (data.quantity === 0 || deletingItem) {
+          return originalSend.apply(xhr, [body]);
+        }
+
         originalFetch('/cart.js')
           .then((r) => r.json())
           .then((cart) => {
-            let item = null;
-            if (data.id) {
-              item = cart.items.find((i) => i.key === data.id || i.variant_id == data.id);
-            } else if (data.line) {
-              item = cart.items[data.line - 1];
-            }
+            const item = getItemFromCart(cart, data);
             if (!item) return originalSend.apply(xhr, [body]);
 
             return getMinForHandle(item.handle).then((min) => {
-              if (min > 1 && data.quantity !== undefined && data.quantity > 0 && data.quantity < min) {
+              if (min > 1 && data.quantity !== undefined && data.quantity < min) {
                 data.quantity = min;
               }
               return originalSend.apply(xhr, [JSON.stringify(data)]);
@@ -136,7 +143,7 @@
       });
   }
 
-  // ─── SHARED INPUT ENFORCEMENT ───────────────────────────────
+  // ─── SHARED INPUT ENFORCEMENT ────────────────────────────────
   function enforceOnInput(input, min) {
     if (!input) return;
     input.setAttribute('min', min);
