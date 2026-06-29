@@ -171,5 +171,23 @@ document.addEventListener("DOMContentLoaded", function() {
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
+    
+{% if request.page_type == 'product' %}
+  <script>
+    window.__moq_rules = [
+      {% for i in (1..5) %}
+        {% assign col_key = 'moq_collection_' | append: i %}
+        {% assign qty_key = 'moq_qty_' | append: i %}
+        {% assign col = settings[col_key] %}
+        {% assign qty = settings[qty_key] %}
+        {% if col != blank and qty > 1 %}
+          { "handle": {{ col.handle | json }}, "min": {{ qty }} },
+        {% endif %}
+      {% endfor %}
+    ];
+  </script>
+  <script src="{{ 'moq-wedding-card.js' | asset_url }}" defer></script>
+{% endif %}
+
   </body>
 </html>

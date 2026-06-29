@@ -2285,4 +2285,69 @@
       }
     ]
   }
+  ,
+{
+  "name": "Minimum Order Quantity",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Set minimum order quantities per collection. Products must be tagged with the collection handle as a fallback."
+    },
+    {
+      "type": "collection",
+      "id": "moq_collection_1",
+      "label": "Collection 1"
+    },
+    {
+      "type": "number",
+      "id": "moq_qty_1",
+      "label": "Minimum Quantity — Collection 1",
+      "default": 1
+    },
+    {
+      "type": "collection",
+      "id": "moq_collection_2",
+      "label": "Collection 2"
+    },
+    {
+      "type": "number",
+      "id": "moq_qty_2",
+      "label": "Minimum Quantity — Collection 2",
+      "default": 1
+    },
+    {
+      "type": "collection",
+      "id": "moq_collection_3",
+      "label": "Collection 3"
+    },
+    {
+      "type": "number",
+      "id": "moq_qty_3",
+      "label": "Minimum Quantity — Collection 3",
+      "default": 1
+    },
+    {
+      "type": "collection",
+      "id": "moq_collection_4",
+      "label": "Collection 4"
+    },
+    {
+      "type": "number",
+      "id": "moq_qty_4",
+      "label": "Minimum Quantity — Collection 4",
+      "default": 1
+    },
+    {
+      "type": "collection",
+      "id": "moq_collection_5",
+      "label": "Collection 5"
+    },
+    {
+      "type": "number",
+      "id": "moq_qty_5",
+      "label": "Minimum Quantity — Collection 5",
+      "default": 1
+    }
+  ]
+}
 ]
